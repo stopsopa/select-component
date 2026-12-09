@@ -2,6 +2,10 @@ node_modules/
 /bash/
 /.github/
 /.agent/
+# installed agent skills. popover.css in there is not ours to publish: https://github.com/stopsopa/popover
+/.agents/
+/.claude/
+/skills-lock.json
 /playwright*
 /pl.sh
 /package.dev.json

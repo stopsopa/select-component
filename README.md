@@ -99,6 +99,30 @@ graph TB
 
 > All wrappers accept primitive values (strings, booleans, arrays) as attributes/props. For events and imperative control, access the underlying manager via `element.getManager()`.
 
+## Styles: popover.css comes from another project
+
+The component needs three stylesheets. Two are in the package
+(`composition/selected-section/SelectedSectionManager.css`, `composition/options-section/OptionsSectionManager.css`).
+The third one is `popover.css`.
+
+`popover.css` places the dropdown next to the field and flips it when there is no room. It is **not a part of
+this library**: it is reused from the popover project, which is its home.
+
+- repository: https://github.com/stopsopa/popover
+- demo of what it does: https://stopsopa.github.io/popover/demo/vanilla/positions.html?t=2
+
+Always take it from there, never from a copy found somewhere else:
+
+```sh
+npx skills add stopsopa/popover --skill popover-vanilla-toggletip -a claude-code universal -y
+# -> .agents/skills/popover-vanilla-toggletip/popover.css
+```
+
+In your project: run the command above and load the file it brought (or copy it where your styles are).
+
+In this repository: the file is not kept in the root any more. `xx build` runs the command above fresh, and the
+demos load `.agents/skills/popover-vanilla-toggletip/popover.css`. It is not published to npm (`.npmignore`).
+
 ## State & API
 
 Two core states (arrays of objects):

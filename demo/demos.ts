@@ -258,7 +258,8 @@ export const demos: Demo[] = [
         text: `
 <p>
   <code>container-position</code> takes the classes of
-  <a href="https://stopsopa.github.io/popover/demo/vanilla/positions.html?t=1" target="_blank">popover.css</a>:
+  <a href="https://stopsopa.github.io/popover/demo/vanilla/positions.html?t=1" target="_blank">popover.css</a>
+  (not a part of this package: reused from <a href="https://github.com/stopsopa/popover" target="_blank">the popover project</a>):
   <code>cover-*</code> opens over the field, the other ones next to it. When there is no room on that side
   the dropdown flips. Its width is always the width of the field. Open the dropdown after changing a radio.
 </p>`,

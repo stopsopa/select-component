@@ -4,7 +4,7 @@ import type { CompositeSelect as CompositeSelectElement } from "composite-select
 import type { Item } from "composite-select";
 import { useUrlSelection } from "../../urlSelection.ts";
 
-import "composite-select/.agents/skills/popover-vanilla-toggletip/popover.css";
+import "../../../../../.agents/skills/popover-vanilla-toggletip/popover.css";
 import "composite-select/composition/selected-section/SelectedSectionManager.css";
 import "composite-select/composition/options-section/OptionsSectionManager.css";
 

@@ -275,3 +275,22 @@ when anything else selected it should have ['key1', 'key2', ...]
 in non multiple mode it should just be array with one key, not empty
 when nothing selected it should have just array like [null]
 to keep it consistent to multiple mode
+
+# popover.css
+
+`popover.css` places the dropdown next to the field and flips it when there is no room. It is **not a part of
+this library**: it is reused from the popover project, which is its home.
+
+- repository: https://github.com/stopsopa/popover
+- demo of what it does: https://stopsopa.github.io/popover/demo/vanilla/positions.html?t=2
+
+Always take it from there, never from a copy found somewhere else:
+
+```sh
+npx skills add stopsopa/popover --skill popover-vanilla-toggletip -a claude-code universal -y
+# -> .agents/skills/popover-vanilla-toggletip/popover.css
+```
+
+This repository has no `popover.css` of its own (the old copy in the root was outdated and is removed). The demos
+load the installed one: `.agents/skills/popover-vanilla-toggletip/popover.css`, `xx build` installs it fresh.
+It is not published with the npm package: who uses the library gets the file from the popover project too.

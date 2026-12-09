@@ -37,13 +37,19 @@ Three parts, each with its prefix (attributes / props) and its manager:
 ## Load
 
 Nothing is copied from this skill: the library is the npm package `composite-select`.
-Three stylesheets are always needed. Browser: Popover API + CSS anchor positioning (Chrome / Edge 125+, Safari 26+,
+Three stylesheets are always needed: two from the package, and `popover.css`, which is NOT in the package. It is
+reused from the popover project (https://github.com/stopsopa/popover, demo:
+https://stopsopa.github.io/popover/demo/vanilla/positions.html?t=2). Get it from there
+(`npx skills add stopsopa/popover --skill popover-vanilla-toggletip` puts it next to that skill) and copy it into
+the project, below as `./popover/popover.css`.
+
+Browser: Popover API + CSS anchor positioning (Chrome / Edge 125+, Safari 26+,
 Firefox 147+).
 
 Plain html, no build step:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/composite-select@1/.agents/skills/popover-vanilla-toggletip/popover.css" />
+<link rel="stylesheet" href="./popover/popover.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/composite-select@1/composition/selected-section/SelectedSectionManager.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/composite-select@1/composition/options-section/OptionsSectionManager.css" />
 <script type="module">
@@ -60,7 +66,7 @@ import { CompositeSelect } from "composite-select/composite-select/react"; // Re
 import { CompositeManager, togglePresenceOnTheList } from "composite-select"; // class, helpers, types (Item)
 import debounce from "composite-select/composite-select/debounce";
 
-import "composite-select/.agents/skills/popover-vanilla-toggletip/popover.css";
+import "./popover/popover.css"; // from https://github.com/stopsopa/popover, see above
 import "composite-select/composition/selected-section/SelectedSectionManager.css";
 import "composite-select/composition/options-section/OptionsSectionManager.css";
 ```
@@ -116,7 +122,7 @@ import { useMemo, useState } from "react";
 import { CompositeSelect } from "composite-select/composite-select/react";
 import { togglePresenceOnTheList } from "composite-select";
 import type { Item } from "composite-select";
-// + the four css imports
+// + the three css imports
 
 const fruits: Item[] = [
   { id: 1, label: "Apple" },

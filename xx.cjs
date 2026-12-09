@@ -52,9 +52,9 @@ set -e
       command: `
 set -e
 
-# popover.css of the component comes from the popover skill (https://github.com/stopsopa/popover):
-# .agents/skills/popover-vanilla-toggletip/popover.css. Installed fresh before every build, so the
-# package (links.sh packs it) and the demo pages always get the current one
+# popover.css is not ours: it is reused from the popover project (https://github.com/stopsopa/popover).
+# Installed fresh before every build to .agents/skills/popover-vanilla-toggletip/popover.css,
+# where the demo pages load it from. Not published to npm (.npmignore)
 rm -rf .agents/skills/popover-vanilla-toggletip .claude/skills/popover-vanilla-toggletip
 npx skills add stopsopa/popover --skill popover-vanilla-toggletip -a claude-code universal -y
 

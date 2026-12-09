@@ -70,8 +70,19 @@
             <p>
               One package for both flavours:
               <a href="https://www.npmjs.com/package/composite-select" target="_blank">composite-select</a> on npm. It
-              needs three stylesheets (all in the package) and a browser with the Popover API and CSS anchor positioning:
-              Chrome / Edge 125+, Safari 26+, Firefox 147+.
+              needs three stylesheets and a browser with the Popover API and CSS anchor positioning: Chrome / Edge 125+,
+              Safari 26+, Firefox 147+.
+            </p>
+            <p>
+              Two of the stylesheets are in the package. The third one, <code>popover.css</code> (it places the dropdown
+              next to the field), is reused from
+              <a href="https://github.com/stopsopa/popover" target="_blank">the popover project</a>, its home (<a
+                href="https://stopsopa.github.io/popover/demo/vanilla/positions.html?t=2"
+                target="_blank"
+                >demo</a
+              >). Get it from there:
+              <code>npx skills add stopsopa/popover --skill popover-vanilla-toggletip</code> brings the file to your
+              project.
             </p>
 
             <h2>Native JS: nothing to install</h2>
@@ -114,7 +125,9 @@
                   // or no custom element at all: the class behind it
                   import { CompositeManager } from "composite-select";
 
-                  import "composite-select/.agents/skills/popover-vanilla-toggletip/popover.css";
+                  // not a part of composite-select: copied from https://github.com/stopsopa/popover
+                  // npx skills add stopsopa/popover --skill popover-vanilla-toggletip
+                  import "./popover/popover.css";
                   import "composite-select/composition/selected-section/SelectedSectionManager.css";
                   import "composite-select/composition/options-section/OptionsSectionManager.css";
                 </script>

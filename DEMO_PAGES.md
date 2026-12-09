@@ -97,7 +97,8 @@ at once (one per tab):
 (`manager/class.htm` is the exception: `new CompositeManager()` is not destroyed on an edit and leaves one
 click listener on `document` per edit. Harmless on a demo page.)
 
-A React example imports the package by its name and its own three css files, so the file is complete on its own.
+A React example imports the package by its name and its own three css files (two of the package, and
+`popover.css` of the popover skill installed in this repository), so the file is complete on its own.
 
 ### "Use it in your project"
 
@@ -107,6 +108,12 @@ Not a second file: `demo/use.ts` makes it from the code of the example.
   (`../../composition/x/y.js` -> `https://cdn.jsdelivr.net/npm/composite-select@1/dist/esm/x/y.js`, css
   likewise) and wraps the fragment into a whole html document, `<link>` tags in `<head>`.
 - `useReact(tsx)`: the same code with a header saying how to install.
+
+`popover.css` is not a part of the package: it is reused from https://github.com/stopsopa/popover (`popover` in
+`demo/use.ts`). The examples load the copy installed in this repository
+(`.agents/skills/popover-vanilla-toggletip/popover.css`, `xx build` installs it fresh). In "Use it in your project"
+that line becomes the file on the homepage of the popover project (native JS) or `./popover/popover.css` (React),
+with a comment saying where to get it.
 
 The "Install" tab of the homepage uses the same two functions on the first example (`basic/single`).
 
