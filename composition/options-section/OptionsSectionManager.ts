@@ -206,26 +206,31 @@ export class OptionsSectionManager<T extends Item = Item> {
     });
   }
 
-  protected _handleKeyDown(e: KeyboardEvent) {
+  /**
+   * Moves the highlight one option down (1) or up (-1) - what ArrowDown / ArrowUp do in the filter.
+   * Public: for the keys pressed in an input which lives outside of this section
+   * (CompositeManager uses it for the input of the field).
+   */
+  public moveHighlight(direction: 1 | -1) {
     const options = this.propOptions.options || [];
+    if (options.length === 0) return;
     const currentIndex = options.findIndex((item) => String(item.id) === String(this.propHighlightedId));
 
-    if (e.key === "ArrowDown") {
+    if (currentIndex === -1) {
+      this.highlightAndScrollToElementOnTheList(options[direction === 1 ? 0 : options.length - 1].id);
+      return;
+    }
+    const next = options[currentIndex + direction];
+    if (next) {
+      this.highlightAndScrollToElementOnTheList(next.id);
+    }
+  }
+
+  protected _handleKeyDown(e: KeyboardEvent) {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       e.stopPropagation();
-      if (currentIndex === -1) {
-        this.highlightAndScrollToElementOnTheList(options[0]?.id);
-      } else if (currentIndex < options.length - 1) {
-        this.highlightAndScrollToElementOnTheList(options[currentIndex + 1].id);
-      }
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      e.stopPropagation();
-      if (currentIndex === -1) {
-        this.highlightAndScrollToElementOnTheList(options[options.length - 1]?.id);
-      } else if (currentIndex > 0) {
-        this.highlightAndScrollToElementOnTheList(options[currentIndex - 1].id);
-      }
+      this.moveHighlight(e.key === "ArrowDown" ? 1 : -1);
     } else if (e.key === "Enter") {
       if (this.propHighlightedId !== null) {
         e.preventDefault();

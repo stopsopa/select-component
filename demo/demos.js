@@ -134,7 +134,7 @@ export const demos = [
   The filter of the dropdown is off and the dropdown is placed below the field
   (<code>container-position="bottom"</code>), so the input of the field does the search. One thing more comes
   for free: <kbd>Backspace</kbd> in the empty input also fires <code>onInputChange</code>, here it removes the
-  last selected item.
+  last selected item. <kbd>&darr;</kbd> <kbd>&uarr;</kbd> pressed in the field move the highlight on the list.
 </p>`,
             },
             {

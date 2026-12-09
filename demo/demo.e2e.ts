@@ -144,6 +144,17 @@ for (const flavour of Object.keys(flavours) as Flavour[]) {
 
     await page.keyboard.press("Backspace");
     await expect(pills(live)).toHaveCount(0);
+
+    // arrows in the field move the highlight on the list
+    const highlighted = live.locator("[popover] .options .element.highlighted");
+    await page.keyboard.press("ArrowDown");
+    await expect(highlighted).toHaveText("Argentina");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("ArrowUp");
+    await expect(highlighted).toHaveText("Australia");
+    await page.keyboard.press("Enter");
+    await expect(pills(live)).toHaveText(["Australia"]);
   });
 
   test(`${flavour}: search / remote`, async ({ page }) => {
