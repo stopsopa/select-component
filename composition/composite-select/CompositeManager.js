@@ -21,17 +21,16 @@ export class CompositeManager {
                 this.options.setFocus();
             });
             // With the filter of the dropdown hidden the focus stays in the input of the field,
-            // so the arrows pressed there have to move the highlight on the list too.
+            // so the keys pressed there (arrows, PageUp / PageDown, Home / End) have to move the highlight on the list too.
             div.addEventListener("keydown", (e) => {
-                if (e.key !== "ArrowDown" && e.key !== "ArrowUp")
-                    return;
                 if (e.target !== this.selected.propInputElement)
                     return;
-                e.preventDefault(); // the caret stays where it is
+                if (!this.options.isNavigationKey(e))
+                    return;
                 if (!this.container.getPopover().matches(":popover-open")) {
                     this.container.show();
                 }
-                this.options.moveHighlight(e.key === "ArrowDown" ? 1 : -1);
+                this.options.handleNavigationKey(e);
             });
         }
         {

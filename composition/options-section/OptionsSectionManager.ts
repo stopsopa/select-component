@@ -207,30 +207,72 @@ export class OptionsSectionManager<T extends Item = Item> {
   }
 
   /**
-   * Moves the highlight one option down (1) or up (-1) - what ArrowDown / ArrowUp do in the filter.
-   * Public: for the keys pressed in an input which lives outside of this section
-   * (CompositeManager uses it for the input of the field).
+   * Moves the highlight by the given number of options: 1 / -1 is what ArrowDown / ArrowUp do,
+   * Infinity / -Infinity go to the last / the first option. Stops at the ends of the list.
+   * Without a highlight: down starts from the first option, up from the last one.
    */
-  public moveHighlight(direction: 1 | -1) {
+  public moveHighlight(step: number) {
     const options = this.propOptions.options || [];
-    if (options.length === 0) return;
+    if (options.length === 0 || !step) return;
+    const last = options.length - 1;
     const currentIndex = options.findIndex((item) => String(item.id) === String(this.propHighlightedId));
 
-    if (currentIndex === -1) {
-      this.highlightAndScrollToElementOnTheList(options[direction === 1 ? 0 : options.length - 1].id);
-      return;
+    let index: number;
+    if (!Number.isFinite(step)) {
+      index = step > 0 ? last : 0;
+    } else if (currentIndex === -1) {
+      index = step > 0 ? 0 : last;
+    } else {
+      index = Math.min(last, Math.max(0, currentIndex + step));
     }
-    const next = options[currentIndex + direction];
-    if (next) {
-      this.highlightAndScrollToElementOnTheList(next.id);
+    if (index !== currentIndex) {
+      this.highlightAndScrollToElementOnTheList(options[index].id);
     }
   }
 
+  /** how many options PageDown / PageUp jump over: the ones visible at once, less one to keep the context */
+  protected _pageSize() {
+    const element = this.propOptionsContainer.querySelector(".element") as HTMLElement | null;
+    const visible = element?.offsetHeight ? Math.floor(this.propOptionsContainer.clientHeight / element.offsetHeight) : 0;
+    return visible > 1 ? visible - 1 : 10;
+  }
+
+  /**
+   * Is it a key which moves the highlight: ArrowDown, ArrowUp, PageDown, PageUp, and Home / End
+   * when the input the key was pressed in is empty (with a text in it they move the caret, as always).
+   */
+  public isNavigationKey(e: KeyboardEvent) {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return false;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "PageDown" || e.key === "PageUp") return true;
+    if (e.key === "Home" || e.key === "End") {
+      return !(e.target instanceof HTMLInputElement) || e.target.value === "";
+    }
+    return false;
+  }
+
+  /**
+   * Moves the highlight according to the key, see isNavigationKey(). Returns false when the key is not for it.
+   * Public: for the keys pressed in an input which lives outside of this section
+   * (CompositeManager uses it for the input of the field).
+   */
+  public handleNavigationKey(e: KeyboardEvent) {
+    if (!this.isNavigationKey(e)) return false;
+    e.preventDefault(); // the caret and the page stay where they are
+    const steps: Record<string, number> = {
+      ArrowDown: 1,
+      ArrowUp: -1,
+      PageDown: this._pageSize(),
+      PageUp: -this._pageSize(),
+      Home: -Infinity,
+      End: Infinity,
+    };
+    this.moveHighlight(steps[e.key]);
+    return true;
+  }
+
   protected _handleKeyDown(e: KeyboardEvent) {
-    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-      e.preventDefault();
+    if (this.handleNavigationKey(e)) {
       e.stopPropagation();
-      this.moveHighlight(e.key === "ArrowDown" ? 1 : -1);
     } else if (e.key === "Enter") {
       if (this.propHighlightedId !== null) {
         e.preventDefault();

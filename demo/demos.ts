@@ -163,7 +163,8 @@ export const demos: Demo[] = [
         text: `
 <p>
   Type in the dropdown: the list narrows and the match is highlighted. <kbd>&darr;</kbd> <kbd>&uarr;</kbd>
-  move the highlight, <kbd>Enter</kbd> picks the highlighted option (it fires the same <code>onItemPick</code>
+  move the highlight (<kbd>PageDown</kbd> <kbd>PageUp</kbd> by a screen of the list, <kbd>Home</kbd>
+  <kbd>End</kbd> to its ends while the input is empty), <kbd>Enter</kbd> picks the highlighted option (it fires the same <code>onItemPick</code>
   as a click), <kbd>Esc</kbd> removes the highlight.
 </p>`,
       },
@@ -175,7 +176,8 @@ export const demos: Demo[] = [
   The filter of the dropdown is off and the dropdown is placed below the field
   (<code>container-position="bottom"</code>), so the input of the field does the search. One thing more comes
   for free: <kbd>Backspace</kbd> in the empty input also fires <code>onInputChange</code>, here it removes the
-  last selected item. <kbd>&darr;</kbd> <kbd>&uarr;</kbd> pressed in the field move the highlight on the list.
+  last selected item. <kbd>&darr;</kbd> <kbd>&uarr;</kbd> pressed in the field move the highlight on the list, <kbd>PageDown</kbd> <kbd>PageUp</kbd>
+  <kbd>Home</kbd> <kbd>End</kbd> as well.
 </p>`,
       },
       {

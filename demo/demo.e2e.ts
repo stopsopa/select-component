@@ -155,6 +155,29 @@ for (const flavour of Object.keys(flavours) as Flavour[]) {
     await expect(highlighted).toHaveText("Australia");
     await page.keyboard.press("Enter");
     await expect(pills(live)).toHaveText(["Australia"]);
+
+    // End / Home (the input is empty), PageUp / PageDown: a jump longer than one option, not past the ends
+    await page.keyboard.press("End");
+    await expect(highlighted).toHaveText("Sweden");
+    await expect(highlighted).toBeInViewport();
+    await page.keyboard.press("PageUp");
+    const afterPageUp = await highlighted.textContent();
+    expect(["Sweden", "Spain"]).not.toContain(afterPageUp);
+    await expect(highlighted).toBeInViewport();
+    await page.keyboard.press("Home");
+    await expect(highlighted).toHaveText("Argentina");
+    await page.keyboard.press("PageDown");
+    expect(["Argentina", "Australia"]).not.toContain(await highlighted.textContent());
+    for (let i = 0; i < 6; i += 1) await page.keyboard.press("PageDown");
+    await expect(highlighted).toHaveText("Sweden");
+
+    // with a text in the input Home / End belong to the caret
+    await field(live).pressSequentially("an");
+    await expect(highlighted).toHaveText("Canada");
+    await page.keyboard.press("End");
+    await expect(highlighted).toHaveText("Canada");
+    await page.keyboard.press("ArrowDown");
+    await expect(highlighted).toHaveText("Finland");
   });
 
   test(`${flavour}: search / remote`, async ({ page }) => {
