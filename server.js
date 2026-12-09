@@ -144,7 +144,11 @@ app.all("/examples/012-form/", async (req, res) => {
 app.use(
   express.static(web, {
     index: false,
-    maxAge: "356 days",
+    // development server: files change all the time. no-cache = the browser asks every time and gets 304 when
+    // nothing changed. (maxAge: "356 days" was here: native JS demo pages kept running old .js / .css)
+    cacheControl: true,
+    maxAge: 0,
+    setHeaders: (res) => res.setHeader("Cache-Control", "no-cache"),
   }),
   serveIndex(web, {
     icons: true,
