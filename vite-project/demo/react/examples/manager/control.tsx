@@ -56,26 +56,26 @@ export default function Control() {
 
       <div className="row gcp-css" style={{ marginTop: 230 }}>
         {/* ... and what is an action is a method of the manager */}
-        <button type="button" className="white" onClick={() => mgr().container.show()}>
+        <button type="button" className="secondary" onClick={() => mgr().container.show()}>
           open
         </button>
-        <button type="button" className="white" onClick={() => mgr().container.hide()}>
+        <button type="button" className="secondary" onClick={() => mgr().container.hide()}>
           close
         </button>
-        <button type="button" className="white" onClick={() => setSelected(fruits.map((fruit) => ({ ...fruit })))}>
+        <button type="button" className="secondary" onClick={() => setSelected(fruits.map((fruit) => ({ ...fruit })))}>
           select all
         </button>
-        <button type="button" className="white" onClick={() => setSelected([])}>
+        <button type="button" className="secondary" onClick={() => setSelected([])}>
           select none
         </button>
         {/* focus in the field: the same as a click on it, so the dropdown opens too */}
-        <button type="button" className="white" onClick={() => mgr().selected.setFocus()}>
+        <button type="button" className="secondary" onClick={() => mgr().selected.setFocus()}>
           focus
         </button>
-        <button type="button" className="white" onClick={() => setDisabled(!disabled)}>
+        <button type="button" className="secondary" onClick={() => setDisabled(!disabled)}>
           disable / enable
         </button>
-        <button type="button" className="white" onClick={() => setError(!error)}>
+        <button type="button" className="secondary" onClick={() => setError(!error)}>
           error on / off
         </button>
       </div>

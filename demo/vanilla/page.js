@@ -2,7 +2,7 @@
 import { createQueryParams } from "../queryparams/core/queryParams.js";
 import { createLocationStore, onLocationChange } from "../queryparams/core/locationStore.js";
 import vanillaTabs from "../tabs/vanilla-tabs.esm.js";
-import { demos, explanation, github, npm, reactPage, sourceUrl } from "../demos.js";
+import { demos, explanation, gcpLinks, github, npm, reactPage, sourceUrl } from "../demos.js";
 import { codeConfig, codeKey, knobsConfig, pageConfig, resetSearch } from "../urlState.js";
 import { applyKnobs, encodeKnobs, knobId, knobValues } from "../knobs.js";
 import { useVanilla } from "../use.js";
@@ -46,14 +46,14 @@ document.title = `${demo.title} (native JS) - composite-select`;
 const page = document.getElementById("page");
 page.innerHTML = `
 <div id="url-bar"></div>
-<nav class="nav">
+<nav class="nav gcp-css">
   <span class="tech-icon" role="img" title="${techNames.vanilla}" aria-label="${techNames.vanilla}" data-testid="tech-icon">${techIcons.vanilla}</span>
   <h1>${index + 1}. ${demo.title}</h1>
   <span class="flavour">native JS</span>
   <!-- every state kept in the url back to its default, except the open tab (resetSearch) -->
   <a id="reset" data-testid="reset">reset</a>
   <a href="${root}" data-testid="up">up ..</a>
-  <a id="other-flavour" data-testid="other-flavour">the same in React</a>
+  <a id="other-flavour" class="gcp-css" data-testid="other-flavour">the same in React</a>
   <a href="${root}docs/api.html">API</a>
   <a href="${npm}" target="_blank">npm</a>
   <a href="${sourceUrl(`demo/vanilla/examples/${demo.slug}`)}" target="_blank">source</a>
@@ -63,7 +63,7 @@ page.innerHTML = `
 </nav>
 <div data-vanilla-tabs id="tabs">
   <div data-buttons><span>About</span></div>
-  <div data-tabs><div><div class="intro">${demo.intro}</div></div></div>
+  <div data-tabs><div><div class="intro">${gcpLinks(demo.intro)}</div></div></div>
 </div>
 `;
 // links of the texts to files of the project (data-root-link="docs/api.html"): the two flavours live at different depths
@@ -88,11 +88,11 @@ const linkReset = () => {
 };
 onLocationChange(linkReset);
 linkReset();
-/** radios of the knobs of an example (gcp-css), the same markup as Page.tsx renders */
+/** radios of the knobs of an example (gcp-css: input and its label in one wrapper), the same markup as Page.tsx renders */
 function knobsHtml(n, knobs) {
     return `<div class="gcp-css knobs">${knobs
         .map((knob) => `<div class="knob"><span class="knob-label">${knob.label ?? knob.name}</span>${knob.values
-        .map((value) => `<div class="radio-wrapper"><div class="radio-row"><input type="radio" name="knob-${n}-${knob.name}" id="${knobId(n, knob.name, value)}" value="${value}" /><div class="content-cell"><label for="${knobId(n, knob.name, value)}">${value === "" ? "(none)" : value}</label></div></div></div>`)
+        .map((value) => `<div class="radio-wrapper"><input type="radio" name="knob-${n}-${knob.name}" id="${knobId(n, knob.name, value)}" value="${value}" /><label for="${knobId(n, knob.name, value)}">${value === "" ? "(none)" : value}</label></div>`)
         .join("")}</div>`)
         .join("")}</div>`;
 }
@@ -166,7 +166,7 @@ function bindEditor(code, codeStore, param,
 original, { live, cue, change }) {
     const editor = code.querySelector(":scope > ace-editor");
     const cueElement = code.querySelector(".cue");
-    cueElement.innerHTML = `<span>${cue}</span><button type="button" hidden>reset the code</button>`;
+    cueElement.innerHTML = `<span>${gcpLinks(cue)}</span><button type="button" class="gcp-css secondary" hidden>reset the code</button>`;
     const reset = cueElement.querySelector("button");
     code.classList.toggle("code-live", live);
     const current = () => codeStore.getParams()[param] || original();

@@ -5,6 +5,11 @@
     <link rel="icon" type="image/svg+xml" href="./demo/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>composite-select - demos</title>
+    <!--
+      gcp-css: look of the frame of the demo pages only (links, buttons, radios, checkboxes), switched on with
+      class="gcp-css". Never on an element which contains the component: it is shown as its own css makes it
+    -->
+    <link rel="stylesheet" href="https://stopsopa.github.io/gcp-css/gcp-css/gcp-css.css" />
     <link rel="stylesheet" href="./demo/tabs/vanilla-tabs.css" />
     <link rel="stylesheet" href="./demo/demo.css" />
     <style>
@@ -135,12 +140,15 @@
             <h2 style="margin-top: 0">Install the agent skill</h2>
             <div class="gcp-css skill-global">
               <div class="checkbox-wrapper">
-                <div class="checkbox-row">
-                  <input type="checkbox" id="skill-global" data-testid="skill-global" />
-                  <div class="content-cell">
-                    <label for="skill-global">Install globally (-g)</label>
-                    <div class="helper-text">Adds -g at the end of every npx skills add command below.</div>
-                  </div>
+                <input
+                  type="checkbox"
+                  id="skill-global"
+                  data-testid="skill-global"
+                  aria-describedby="skill-global-helper"
+                />
+                <label for="skill-global">Install globally (-g)</label>
+                <div class="helper-text" id="skill-global-helper">
+                  Adds -g at the end of every npx skills add command below.
                 </div>
               </div>
             </div>

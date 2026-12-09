@@ -222,7 +222,14 @@ Built by the existing Vite project as extra pages (`vite.config.ts`: every `demo
 | `demo/queryparams/core/*.js` (+ `.d.ts`) | Url state, native JS (https://github.com/stopsopa/queryParams). See `demo/queryparams/README.md`. |
 | `vite-project/demo/queryparams/core/*.ts`, `react/useQueryParams.ts` | The same library for React. |
 
-Loaded from a cdn, nothing in the repository: `<ace-editor>` (the editors), `<alert-box>` (the note above an
+Look of the frame: gcp-css (`https://stopsopa.github.io/gcp-css/gcp-css/gcp-css.css`, loaded by the html of every
+demo page and of the homepage). It styles links, buttons, radios and checkboxes where the class `gcp-css` is: the
+navigation, the url bar, the knobs, "reset the code", the checkbox of the "Skill" tab, the buttons of
+`manager/control`, and every link of a text (`gcpLinks()` in `demo/demos.ts` puts a `<span class="gcp-css">` around
+it). **Never put the class on an element which contains the component** (`.live`, the tabs, the page): the
+component has to look the way its own css makes it. `demo/demo.css` is the layout only.
+
+Loaded from a cdn, nothing in the repository: gcp-css, `<ace-editor>` (the editors), `<alert-box>` (the note above an
 example), lz-string (native JS pages; the React pages have it from npm), the GitHub ribbon of the homepage.
 
 ## The demos

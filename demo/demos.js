@@ -6,9 +6,14 @@ export const sourceUrl = (path) => `${github}/tree/main/${path}`;
 /** where the page of a demo is, relative to the root of the project */
 export const vanillaPage = (slug) => `demo/vanilla/${slug}.html`;
 export const reactPage = (slug) => `vite-project/dist/demo/react/${slug}.html`;
+/**
+ * Links of a text of the demo pages get the look of gcp-css (demo pages load it for their frame). The class is on
+ * a <span> around every link and not on the text: gcp-css would restyle its paragraphs and headings too
+ */
+export const gcpLinks = (html) => html.replace(/<a\b[\s\S]*?<\/a>/g, '<span class="gcp-css">$&</span>');
 /** html shown above an example (left column, above its knobs), the same in both flavours (<alert-box>: loaded in the html of every page) */
 export function explanation(example) {
-    return `<alert-box type="note">${example.text}</alert-box>`;
+    return `<alert-box type="note">${gcpLinks(example.text)}</alert-box>`;
 }
 export const demos = [
     {

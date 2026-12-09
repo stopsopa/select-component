@@ -105,3 +105,13 @@ function showGlobal() {
 globalCheckbox.addEventListener("change", () => store.setParam("global", globalCheckbox.checked));
 store.subscribe(showGlobal);
 showGlobal();
+// look of the links: gcp-css (loaded in index.html). A <span class="gcp-css"> around every link and not the class
+// on .home: gcp-css would restyle the paragraphs and headings of the page too
+document.querySelectorAll(".home a").forEach((a) => {
+    if (a.closest(".gcp-css"))
+        return;
+    const span = document.createElement("span");
+    span.className = "gcp-css";
+    a.replaceWith(span);
+    span.append(a);
+});

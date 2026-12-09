@@ -6,8 +6,12 @@
     - demo/vanilla/*.html                      <link rel="stylesheet" href="../demo.css" />
     - vite-project/demo/react/Page.tsx         import "../../../demo/demo.css"
 
-  Form controls of the frame (radios of the knobs) have the class gcp-css: styled by the css of the component,
-  which the component itself needs anyway. The examples (.live) get no styles from here.
+  Links, buttons, radios and checkboxes of the frame get their look from gcp-css
+  (https://stopsopa.github.io/gcp-css/gcp-css/gcp-css.css, loaded by every demo page, skill "gcp-css"): the class
+  gcp-css on the element or on a parent switches it on. It is never put on an element which contains the
+  component (.live, the tabs, the page): the component is shown as its own css makes it.
+  Here only the layout, and the sizes of gcp-css elements where the frame needs them smaller.
+  The examples (.live) get no styles from here.
 */
 body {
   font-family: "Google Sans", Roboto, Arial, sans-serif;
@@ -27,21 +31,6 @@ kbd {
 }
 kbd {
   border: 1px solid #dadce0;
-}
-.nav a,
-.intro a,
-.text a,
-.home a,
-.cue a {
-  color: #1a73e8;
-  text-decoration: none;
-}
-.nav a:hover,
-.intro a:hover,
-.text a:hover,
-.home a:hover,
-.cue a:hover {
-  text-decoration: underline;
 }
 /*
   current url of the page, at the very top (demo/vanilla/urlBar.ts, vite-project/demo/react/UrlBar.tsx):
@@ -67,18 +56,12 @@ kbd {
   font-size: 11px;
   line-height: 15px;
 }
-.url-bar button {
+/* gcp-css secondary button, smaller: the bar is one line of small text */
+.url-bar.gcp-css button.secondary {
   flex: none;
   font-size: 11px;
   line-height: 15px;
   padding: 2px 8px;
-  height: auto;
-  min-height: 0;
-  border: 1px solid #dadce0;
-  border-radius: 4px;
-  background: #fff;
-  color: #1a73e8;
-  cursor: pointer;
 }
 .nav {
   display: flex;
@@ -105,13 +88,7 @@ kbd {
 .nav .spacer {
   flex: 1;
 }
-/* the link to the same demo in the other flavour: the one which matters most in the row */
-.nav #other-flavour {
-  padding: 2px 10px;
-  border: 1px solid #1a73e8;
-  border-radius: 4px;
-  font-weight: 500;
-}
+/* the link to the same demo in the other flavour, the one which matters most in the row: a.gcp-css, a button */
 .flavour {
   font-size: 12px;
   padding: 2px 8px;
@@ -243,9 +220,14 @@ kbd {
   align-items: center;
   gap: 8px;
 }
-.cue button {
-  font: inherit;
-  cursor: pointer;
+/* "reset the code": gcp-css secondary button, as small as the text of the cue */
+.code .cue button.gcp-css.secondary {
+  font-size: 12px;
+  line-height: 18px;
+  padding: 0 8px;
+}
+.code .cue button.gcp-css[hidden] {
+  display: none;
 }
 .cue > span::before {
   content: "○ ";
@@ -282,32 +264,28 @@ kbd {
   padding: 0;
 }
 
-/* knobs: radios above an example which change values in its code (knobs.ts) */
+/*
+  knobs: radios above an example which change values in its code (knobs.ts). The radios are gcp-css:
+  one .radio-wrapper (input + label) per value, so the values of a knob stay in one row
+*/
 .knobs {
   --gcp-css-font-size: 14px;
+  --gcp-css-field-gap: 0px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 6px;
   margin-bottom: 12px;
 }
 .knob {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 14px;
+  gap: 4px 16px;
 }
 .knob-label {
   min-width: 100px;
   font-weight: 500;
   color: #3c4043;
-}
-.knob .radio-wrapper {
-  margin: 0;
-}
-.knob .radio-row {
-  align-items: center;
-  gap: 6px;
-  padding: 3px 0;
 }
 
 /* ── homepage, tab "Skill": install commands to copy + link to the skill directory on GitHub ── */

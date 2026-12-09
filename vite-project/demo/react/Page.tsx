@@ -8,7 +8,7 @@ import { createUseQueryParams, useLocationSearch } from "../queryparams/react/us
 import { Tabs, Tab } from "../tabs/Tabs.tsx";
 import "../../../demo/tabs/vanilla-tabs.css";
 
-import { demos, explanation, github, npm, sourceUrl, vanillaPage } from "../../../demo/demos.ts";
+import { demos, explanation, gcpLinks, github, npm, sourceUrl, vanillaPage } from "../../../demo/demos.ts";
 import type { Demo, Example } from "../../../demo/demos.ts";
 import { codeConfig, codeKey, knobsConfig, pageConfig, resetSearch } from "../../../demo/urlState.ts";
 import { applyKnobs, encodeKnobs, knobId, knobValues } from "../../../demo/knobs.ts";
@@ -73,7 +73,7 @@ function Code({
     <div className="code">
       <div className="cue">
         <span>{children}</span>
-        <button type="button" hidden={!params[param]} onClick={() => setParam(param, null)}>
+        <button type="button" className="gcp-css secondary" hidden={!params[param]} onClick={() => setParam(param, null)}>
           reset the code
         </button>
       </div>
@@ -121,23 +121,19 @@ function ExampleBody({
                   <span className="knob-label">{knob.label ?? knob.name}</span>
                   {knob.values.map((value) => (
                     <div className="radio-wrapper" key={String(value)}>
-                      <div className="radio-row">
-                        <input
-                          type="radio"
-                          name={`knob-${number}-${knob.name}`}
-                          id={knobId(number, knob.name, value)}
-                          value={String(value)}
-                          checked={values[knob.name] === value}
-                          onChange={() => {
-                            // edits of the code were made for other values: dropped
-                            setCode({ tsx: null, useTsx: null });
-                            setKnobs("knobs", encodeKnobs(knobs, { ...values, [knob.name]: value }));
-                          }}
-                        />
-                        <div className="content-cell">
-                          <label htmlFor={knobId(number, knob.name, value)}>{value === "" ? "(none)" : String(value)}</label>
-                        </div>
-                      </div>
+                      <input
+                        type="radio"
+                        name={`knob-${number}-${knob.name}`}
+                        id={knobId(number, knob.name, value)}
+                        value={String(value)}
+                        checked={values[knob.name] === value}
+                        onChange={() => {
+                          // edits of the code were made for other values: dropped
+                          setCode({ tsx: null, useTsx: null });
+                          setKnobs("knobs", encodeKnobs(knobs, { ...values, [knob.name]: value }));
+                        }}
+                      />
+                      <label htmlFor={knobId(number, knob.name, value)}>{value === "" ? "(none)" : String(value)}</label>
                     </div>
                   ))}
                 </div>
@@ -156,19 +152,19 @@ function ExampleBody({
             {/* a component can not be run from its text in the browser: only the native JS flavour is live */}
             <Code number={number} source={code} param="tsx">
               not live: source of the component. To edit and see the result use{" "}
-              <a href={`${root}${vanillaPage(demo.slug)}${search}`}>the native JS flavour</a>
+              <span className="gcp-css"><a href={`${root}${vanillaPage(demo.slug)}${search}`}>the native JS flavour</a></span>
             </Code>
           </Tab>
           <Tab label="Use it in your project">
             <Code number={number} source={useReact(code)} param="useTsx">
               not run here: the same component with how to install the package. Sources:{" "}
-              <a href={npm} target="_blank">
+              <span className="gcp-css"><a href={npm} target="_blank">
                 npm
-              </a>
+              </a></span>
               ,{" "}
-              <a href={github} target="_blank">
+              <span className="gcp-css"><a href={github} target="_blank">
                 GitHub
-              </a>
+              </a></span>
             </Code>
           </Tab>
         </Tabs>
@@ -203,7 +199,7 @@ export default function Page({ demo, examples }: { demo: Demo; examples: Loaded[
   return (
     <>
       <UrlBar />
-      <nav className="nav">
+      <nav className="nav gcp-css">
         <span
           className="tech-icon"
           role="img"
@@ -223,7 +219,7 @@ export default function Page({ demo, examples }: { demo: Demo; examples: Loaded[
         <a href={root} data-testid="up">
           up ..
         </a>
-        <a href={`${root}${vanillaPage(demo.slug)}${search}`} id="other-flavour" data-testid="other-flavour">
+        <a href={`${root}${vanillaPage(demo.slug)}${search}`} id="other-flavour" className="gcp-css" data-testid="other-flavour">
           the same in native JS
         </a>
         <a href={`${root}docs/api.html`}>API</a>
@@ -258,7 +254,7 @@ export default function Page({ demo, examples }: { demo: Demo; examples: Loaded[
         }}
       >
         <Tab label="About">
-          <div className="intro" ref={intro} dangerouslySetInnerHTML={{ __html: demo.intro }} />
+          <div className="intro" ref={intro} dangerouslySetInnerHTML={{ __html: gcpLinks(demo.intro) }} />
         </Tab>
         {demo.examples.map((example, i) => {
           return (
