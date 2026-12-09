@@ -3,7 +3,7 @@ import { CompositeManager, togglePresenceOnTheList } from "composite-select";
 import type { Item } from "composite-select";
 import { urlSelection } from "../../urlSelection.ts";
 
-import "composite-select/popover.css";
+import "composite-select/.agents/skills/popover-vanilla-toggletip/popover.css";
 import "composite-select/composition/selected-section/SelectedSectionManager.css";
 import "composite-select/composition/options-section/OptionsSectionManager.css";
 

@@ -141,6 +141,11 @@ app.all("/examples/012-form/", async (req, res) => {
 // Note: eta-examples-router is disabled as we are purely using lodash.template now.
 // app.use("/eta-examples", etaExamplesRouter(eta));
 
+// express.static does not serve what is inside of a directory starting with a dot (and it should stay so:
+// .env, .git). .agents/skills/ is the exception: the css of the installed skills (popover.css) is loaded
+// from there by the demo pages
+app.use("/.agents", express.static(path.join(web, ".agents"), { index: false }));
+
 app.use(
   express.static(web, {
     index: false,

@@ -50,14 +50,21 @@ set -e
     },
     [`build`]: {
       command: `
-set -e      
+set -e
+
+# popover.css of the component comes from the popover skill (https://github.com/stopsopa/popover):
+# .agents/skills/popover-vanilla-toggletip/popover.css. Installed fresh before every build, so the
+# package (links.sh packs it) and the demo pages always get the current one
+rm -rf .agents/skills/popover-vanilla-toggletip .claude/skills/popover-vanilla-toggletip
+npx skills add stopsopa/popover --skill popover-vanilla-toggletip -a claude-code universal -y
+
 /bin/bash build.sh
       `,
-      description: "Start server",
+      description: "Install the popover skill fresh (popover.css) and build the library",
       source: false,
       confirm: false,
     },
-    [`typecheck`]: {
+    [`type`]: {
       command: `
 set -e      
 

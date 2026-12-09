@@ -43,7 +43,7 @@ Firefox 147+).
 Plain html, no build step:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/composite-select@1/popover.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/composite-select@1/.agents/skills/popover-vanilla-toggletip/popover.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/composite-select@1/composition/selected-section/SelectedSectionManager.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/composite-select@1/composition/options-section/OptionsSectionManager.css" />
 <script type="module">
@@ -60,7 +60,7 @@ import { CompositeSelect } from "composite-select/composite-select/react"; // Re
 import { CompositeManager, togglePresenceOnTheList } from "composite-select"; // class, helpers, types (Item)
 import debounce from "composite-select/composite-select/debounce";
 
-import "composite-select/popover.css";
+import "composite-select/.agents/skills/popover-vanilla-toggletip/popover.css";
 import "composite-select/composition/selected-section/SelectedSectionManager.css";
 import "composite-select/composition/options-section/OptionsSectionManager.css";
 ```

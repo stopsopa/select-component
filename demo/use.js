@@ -14,9 +14,9 @@ export const cdn = "https://cdn.jsdelivr.net/npm/composite-select@1";
 /** paths of this repository -> urls of the package on the cdn */
 export function cdnPaths(html) {
     return (html
-        // styles are shipped as they are: composition/**/*.css, and popover.css in the root of the package
+        // styles are shipped as they are: composition/**/*.css, and popover.css of the popover skill (.agents/skills/)
         .replace(/\.\.\/\.\.\/(composition\/[\w/.-]+\.css)/g, `${cdn}/$1`)
-        .replace(/\.\.\/\.\.\/(popover\.css)/g, `${cdn}/$1`)
+        .replace(/\.\.\/\.\.\/(\.agents\/skills\/[\w/.-]+\.css)/g, `${cdn}/$1`)
         // modules are built to dist/esm: composition/x/y.js -> dist/esm/x/y.js
         .replace(/\.\.\/\.\.\/composition\/([\w/.-]+\.js)/g, `${cdn}/dist/esm/$1`));
 }
