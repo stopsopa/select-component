@@ -1,4 +1,3 @@
-<link rel="stylesheet" href="../../floating-label-pattern.css" />
 <link rel="stylesheet" href="../../popover.css" />
 <link rel="stylesheet" href="../../composition/selected-section/SelectedSectionManager.css" />
 <link rel="stylesheet" href="../../composition/options-section/OptionsSectionManager.css" />
@@ -13,6 +12,7 @@
 
 <script type="module">
   import "../../composition/composite-select/composite-select.js";
+  import urlSelection from "./urlSelection.js";
 
   const fruits = [
     { id: 1, label: "Apple" },
@@ -50,4 +50,7 @@
 
   mgr.selected.getSubscriber().bind("onDelete", () => mgr.selected.setSelected([]));
   mgr.selected.getSubscriber().bind("onClear", () => mgr.selected.setSelected([]));
+
+  // only for the demo page: the selection is kept in the url (?s2=2) and restored after a reload
+  urlSelection(2, mgr, fruits);
 </script>

@@ -1,4 +1,3 @@
-<link rel="stylesheet" href="../../floating-label-pattern.css" />
 <link rel="stylesheet" href="../../popover.css" />
 <link rel="stylesheet" href="../../composition/selected-section/SelectedSectionManager.css" />
 <link rel="stylesheet" href="../../composition/options-section/OptionsSectionManager.css" />
@@ -9,6 +8,7 @@
 <script type="module">
   import { CompositeManager } from "../../composition/composite-select/CompositeManager.js";
   import { togglePresenceOnTheList } from "../../composition/composite-select/helpers.js";
+  import urlSelection from "./urlSelection.js";
 
   const fruits = [
     { id: 1, label: "Apple" },
@@ -46,4 +46,7 @@
   select(mgr.selected.getSelected());
 
   // when the element goes away: mgr.destroy()
+
+  // only for the demo page: the selection is kept in the url (?s3=2,4) and restored after a reload
+  urlSelection(3, mgr, fruits, select);
 </script>

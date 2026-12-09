@@ -3,8 +3,8 @@ import { CompositeSelect } from "composite-select/composite-select/react";
 import { togglePresenceOnTheList } from "composite-select";
 import debounce from "composite-select/composite-select/debounce";
 import type { Item } from "composite-select";
+import { useUrlSelection } from "../../urlSelection.ts";
 
-import "composite-select/floating-label-pattern.css";
 import "composite-select/popover.css";
 import "composite-select/composition/selected-section/SelectedSectionManager.css";
 import "composite-select/composition/options-section/OptionsSectionManager.css";
@@ -54,6 +54,9 @@ export default function Remote() {
     const ids = selected.map((item) => item.id);
     return found.map((person) => ({ ...person, selected: ids.includes(person.id) }));
   }, [found, selected]);
+
+  // only for the demo page: the selection is kept in the url (?s3=2,4) and restored after a reload
+  useUrlSelection(3, selected, setSelected, names.map((label, i) => ({ id: i + 1, label })));
 
   return (
     <CompositeSelect

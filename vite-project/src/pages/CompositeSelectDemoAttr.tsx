@@ -9,7 +9,6 @@ import { CompositeSelect as CompositeSelectElement } from "composite-select/comp
 
 import type { PositionType } from "composite-select/container/ContainerManager";
 
-import "composite-select/floating-label-pattern.css";
 import "composite-select/composition/selected-section/SelectedSectionManager.css";
 import "composite-select/composition/options-section/OptionsSectionManager.css";
 

@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SelectedSectionManager WebComponent Templates Demo</title>
     <!-- Global CSS configuration for the SelectedSection component -->
-    <link rel="stylesheet" href="../../floating-label-pattern.css" />
     <style>
       body {
         font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -105,11 +104,9 @@
           // 1. If using a bundler like Vite/Webpack:
           // SelectedSection.cssText = (await import("./SelectedSectionManager.css?raw")).default;
 
-          const css1 = await fetch("../../floating-label-pattern.css").then(r => r.text());
-          // where floating-label-pattern.css is not needed really, but is here to show how to load multiple css files
 
           const css2 = await fetch("./SelectedSectionManager.css").then(r => r.text());
-          SelectedSection.cssText = css1 + "\n" + css2;
+          SelectedSection.cssText = css2;
         </script>
       </ace-editor>
       <hr />

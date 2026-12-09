@@ -97,7 +97,7 @@ at once (one per tab):
 (`manager/class.htm` is the exception: `new CompositeManager()` is not destroyed on an edit and leaves one
 click listener on `document` per edit. Harmless on a demo page.)
 
-A React example imports the package by its name and its own four css files, so the file is complete on its own.
+A React example imports the package by its name and its own three css files, so the file is complete on its own.
 
 ### "Use it in your project"
 
@@ -134,6 +134,7 @@ its tab.
 | `t=2` | open tab: 0 "About", then the examples. Homepage: 0 "Demos", 1 "Install", 2 "Skill", 3 "Development pages" | a click on a tab |
 | `c=1` | open code sub-tab, the same for all examples: 0 "Code of this demo", 1 "Use it in your project" | a click on a sub-tab |
 | `k2=bottom,8px` | values of the knobs of example 2, in their order | a radio |
+| `s2=2,4` | ids of the items selected in the component of example 2 (`s2=` nothing selected, where the example starts with a selection). Only ids: the options stay in the code | picking / removing an item |
 | `g=1` | homepage, tab "Skill": "Install globally (-g)" is ticked | the checkbox |
 | `h2=...` | code of example 2 edited, native JS, lz-string | typing in the editor |
 | `x2=...` | the same, React | |
@@ -168,6 +169,7 @@ radios. Edited code has separate keys per flavour, because the two show differen
 | --- | --- |
 | `demos.ts` | **The registry.** Array of demos in the order they are presented (simplest first). A demo: `slug`, `title`, `summary` (homepage), `intro` (html of the "About" tab), `examples`. An example: `name` (its file), `title` (its tab), `text` (html above it), optional `knobs`. Also `vanillaPage(slug)` / `reactPage(slug)` (where a page is, from the root), `sourceUrl()`, `explanation()`. |
 | `urlState.ts` | Configs of the url state: `pageConfig` (tab, code sub-tab), `codeConfig` (edited code, lz-string), `knobsConfig`, `codeKey` (adds the number of the example to a key). |
+| `selection.ts` | The selection of an example in the url (`s2=2,4`): the config, `createUrlSelection` (binds a manager to the url), `withoutUrlSelection` (removes the call from a code). |
 | `knobs.ts` | Knobs: `knobValues` (url -> values), `encodeKnobs` (values -> url), `applyKnobs` (writes the values into the code), `knobId`. Copied from the popover project. |
 | `use.ts` | "Use it in your project": `useVanilla`, `useReact`, `cdnPaths`, and `cdn`, the url of the package with its major version. |
 | `techIcons.ts` | The two svg icons (JS, React) and their names. |
@@ -184,8 +186,9 @@ radios. Edited code has separate keys per flavour, because the two show differen
 | --- | --- |
 | `<slug>.html` (7) | The pages: `basic`, `confirm`, `search`, `states`, `render`, `manager`, `tags`. Load the css of the frame, `<ace-editor>`, lz-string (cdn, global), `<alert-box>`, and `page.js`. |
 | `page.ts` | Renders a page: navigation, tabs, for every example its text, knobs, live area and two editors. Binds everything to the url. Renders an example from the editor (edited code from the url, or the file). |
+| `urlSelection.ts` | `urlSelection()` for the examples: `demo/selection.ts` with the queryparams copy of this flavour. |
 | `urlBar.ts` | The strip at the top with the current url and a copy button. |
-| `examples/<slug>/<name>.htm` (15) | The examples. Four `<link>` tags, the markup, one `<script type="module">`. Paths are relative to the page: `../../composition/...`. |
+| `examples/<slug>/<name>.htm` (15) | The examples. Three `<link>` tags, the markup, one `<script type="module">`. Paths are relative to the page: `../../composition/...`. |
 
 ### `vite-project/demo/`: the React flavour
 
@@ -198,6 +201,7 @@ Built by the existing Vite project as extra pages (`vite.config.ts`: every `demo
 | `react/main.tsx` | One entry for all pages: finds the demo, loads its examples as components and as text, renders `<Page>`. |
 | `react/Page.tsx` | The page: the same frame as `page.ts`, as components. `Code` is one editor bound to its url key, `ExampleBody` one tab. `root` is the path from a built page to the root of the repository. |
 | `react/UrlBar.tsx` | The strip with the current url. |
+| `react/urlSelection.ts` | `useUrlSelection()` (state of an example <-> url) and `urlSelection()` (for `manager/class.tsx`). |
 | `react/knobs.tsx` | `KnobsContext` and `useKnobs()` for the examples with knobs. |
 | `react/custom-elements.d.ts` | JSX type of `<ace-editor>`. |
 | `react/examples/<slug>/<name>.tsx` (15) | The examples: one default exported component each. |
@@ -243,6 +247,18 @@ example), lz-string (native JS pages; the React pages have it from npm), the Git
    (and the title, the comment).
 3. Its examples, as above. The homepage, navigation and prev / next links follow the registry.
 4. `demo/demo.e2e.ts`: the homepage test follows the registry by itself; add tests for the examples.
+
+**The selection of an example in the url**: one call in the example, the only line in it which is there for the
+demo page (`demo/selection.ts`; removed from "Use it in your project"). The number is the one of the example,
+`fruits` the items the ids of the url point to, `select` how the example changes its selection when that is more
+than `setSelected` (marks in the list):
+
+```
+native JS (.htm)    import urlSelection from "./urlSelection.js";
+                    urlSelection(2, mgr, fruits, select);                    at the end of the script
+React (.tsx)        import { useUrlSelection } from "../../urlSelection.ts";
+                    useUrlSelection(2, selected, setSelected, fruits);       after the state
+```
 
 **Add a knob**: `knobs` of the example in `demos.ts` (first value = default), `{{name}}` in the `.htm`,
 `knob("name")` / `knob<boolean>("name")` in the `.tsx`. Nothing else.

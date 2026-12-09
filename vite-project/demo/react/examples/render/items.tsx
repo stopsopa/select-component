@@ -3,8 +3,8 @@ import { CompositeSelect } from "composite-select/composite-select/react";
 import type { CompositeSelect as CompositeSelectElement } from "composite-select/composite-select/composite-select";
 import { togglePresenceOnTheList } from "composite-select";
 import type { Item } from "composite-select";
+import { useUrlSelection } from "../../urlSelection.ts";
 
-import "composite-select/floating-label-pattern.css";
 import "composite-select/popover.css";
 import "composite-select/composition/selected-section/SelectedSectionManager.css";
 import "composite-select/composition/options-section/OptionsSectionManager.css";
@@ -58,6 +58,9 @@ export default function Items() {
       return element;
     });
   }, []);
+
+  // only for the demo page: the selection is kept in the url (?s1=2,4) and restored after a reload
+  useUrlSelection(1, selected, setSelected, countries);
 
   return (
     <CompositeSelect<Country>

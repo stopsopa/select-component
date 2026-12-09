@@ -9,6 +9,7 @@
  *                   homepage (../index.html): 0 "Demos", 1 "Install", 2 "Development pages"
  *   ?c=1            open sub-tab of the code of every example: 0 "Code of this demo", 1 "Use it in your project"
  *   ?k2=bottom,8px  values of the knobs of example 2 (radios above it, Example.knobs in demos.ts, knobs.ts)
+ *   ?s2=2,4         ids of the items selected in the component of example 2 (./selection.ts)
  *   ?h2=N4Ig...     code of example 2 edited in the native JS flavour (html), compressed with lz-string
  *   ?x2=N4Ig...     code of example 2 edited in the React flavour (tsx)
  *                   Two keys: the two flavours show different code, each page restores its own.

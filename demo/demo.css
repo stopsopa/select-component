@@ -6,7 +6,7 @@
     - demo/vanilla/*.html                      <link rel="stylesheet" href="../demo.css" />
     - vite-project/demo/react/Page.tsx         import "../../../demo/demo.css"
 
-  Form controls of the frame (radios of the knobs) are styled by ../floating-label-pattern.css (class gcp-css),
+  Form controls of the frame (radios of the knobs) have the class gcp-css: styled by the css of the component,
   which the component itself needs anyway. The examples (.live) get no styles from here.
 */
 body {

@@ -4,8 +4,8 @@ import type { CompositeSelect as CompositeSelectElement } from "composite-select
 import { togglePresenceOnTheList } from "composite-select";
 import type { Item } from "composite-select";
 import { useKnobs } from "../../knobs.tsx";
+import { useUrlSelection } from "../../urlSelection.ts";
 
-import "composite-select/floating-label-pattern.css";
 import "composite-select/popover.css";
 import "composite-select/composition/selected-section/SelectedSectionManager.css";
 import "composite-select/composition/options-section/OptionsSectionManager.css";
@@ -30,6 +30,9 @@ export default function Dropdown() {
   const hide = () => element.current?.getManager()?.container.hide();
 
   // props are ordinary props: put a state in any of them to change it later
+
+  // only for the demo page: the selection is kept in the url (?s2=2,4) and restored after a reload
+  useUrlSelection(2, selected, setSelected, fruits);
 
   return (
     <CompositeSelect

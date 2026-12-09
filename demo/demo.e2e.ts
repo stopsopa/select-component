@@ -205,6 +205,73 @@ for (const flavour of Object.keys(flavours) as Flavour[]) {
     await expect(live.locator(".selected-section")).not.toHaveClass(/error/);
   });
 
+  test(`${flavour}: the selection is kept in the url and restored after a reload`, async ({ page }) => {
+    const live = await open(page, flavour, "basic", "multi");
+
+    await field(live).click();
+    await options(live).nth(1).click();
+    await options(live).nth(3).click();
+    await expect(pills(live)).toHaveText(["Banana", "Grape"]);
+    await expect(page).toHaveURL(/[?&]s2=2,4/);
+
+    await page.reload();
+    await expect(pills(live)).toHaveText(["Banana", "Grape"]);
+    // the marks in the list follow
+    await field(live).click();
+    await expect(live.locator("[popover] .options .element.selected")).toHaveText(["Banana", "Grape"]);
+
+    // the code for a project has nothing of it
+    const use = page.locator("#example-multi .code ace-editor").nth(1);
+    expect(await use.evaluate((el: HTMLElement & { value: string }) => el.value)).not.toMatch(
+      /urlSelection|demo page/i,
+    );
+
+    // "reset": the selection is gone, the tab stays
+    await page.getByTestId("reset").click();
+    await expect(page).toHaveURL(/\.html\?t=2$/);
+    await expect(live.locator(".selected-section")).toBeVisible();
+    await expect(pills(live)).toHaveCount(0);
+  });
+
+  test(`${flavour}: an example which starts with a selection: emptied, it stays empty after a reload`, async ({
+    page,
+  }) => {
+    const live = await open(page, flavour, "basic", "value");
+    await expect(pills(live)).toHaveText(["Banana", "Grape"]);
+    await expect(page).not.toHaveURL(/s3=/);
+
+    await pills(live).first().locator("[data-remove]").click();
+    await expect(page).toHaveURL(/[?&]s3=4/);
+    await pills(live).first().locator("[data-remove]").click();
+    await expect(page).toHaveURL(/[?&]s3=(&|$)/);
+
+    await page.reload();
+    await expect(live.locator(".selected-section")).toBeVisible();
+    await expect(pills(live)).toHaveCount(0);
+  });
+
+  for (const [slug, example, query, labels] of [
+    ["basic", "single", "s1=3", ["Cherry"]],
+    ["confirm", "footer", "s1=1,5", ["Apple", "Mango"]],
+    ["search", "filter", "s1=9,17", ["France", "Poland"]],
+    ["search", "inline", "s2=9,17", ["France", "Poland"]],
+    ["search", "remote", "s3=27,9", ["Newton", "Einstein"]],
+    ["states", "field", "s1=1", ["Apple"]],
+    ["states", "dropdown", "s2=8,1", ["Plum", "Apple"]],
+    ["render", "items", "s1=7", ["Poland"]],
+    ["render", "empty", "s2=5", ["Mango"]],
+    ["manager", "control", "s1=1,2", ["Apple", "Banana"]],
+    ["manager", "events", "s2=1,2", ["Apple", "Banana"]],
+    ["manager", "class", "s3=5,nothing,1", ["Mango", "Apple"]],
+    ["tags", "create", "s1=react,my-tag", ["react", "my-tag"]],
+  ] as const) {
+    test(`${flavour}: ${slug} / ${example} selection from the url`, async ({ page }) => {
+      const live = await open(page, flavour, slug, example, `&${query}`);
+      await expect(pills(live)).toContainText(labels);
+      await expect(pills(live)).toHaveCount(labels.length);
+    });
+  }
+
   test(`${flavour}: states / dropdown restored from the url`, async ({ page }) => {
     // position=bottom, offset=8px, max-height=140px, show-filter=false, show-footer=false
     const live = await open(page, flavour, "states", "dropdown", "&k2=bottom,8px,140px,false,false");

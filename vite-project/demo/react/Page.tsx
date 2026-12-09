@@ -17,8 +17,6 @@ import { techIcons, techNames } from "../../../demo/techIcons.ts";
 import { KnobsContext } from "./knobs.tsx";
 import UrlBar from "./UrlBar.tsx";
 
-// look of the frame: radios of the knobs (class gcp-css). The examples import it themselves too
-import "composite-select/floating-label-pattern.css";
 import "../../../demo/demo.css";
 
 export type Loaded = {

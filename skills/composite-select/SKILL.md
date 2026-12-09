@@ -37,13 +37,12 @@ Three parts, each with its prefix (attributes / props) and its manager:
 ## Load
 
 Nothing is copied from this skill: the library is the npm package `composite-select`.
-Four stylesheets are always needed. Browser: Popover API + CSS anchor positioning (Chrome / Edge 125+, Safari 26+,
+Three stylesheets are always needed. Browser: Popover API + CSS anchor positioning (Chrome / Edge 125+, Safari 26+,
 Firefox 147+).
 
 Plain html, no build step:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/composite-select@1/floating-label-pattern.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/composite-select@1/popover.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/composite-select@1/composition/selected-section/SelectedSectionManager.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/composite-select@1/composition/options-section/OptionsSectionManager.css" />
@@ -61,7 +60,6 @@ import { CompositeSelect } from "composite-select/composite-select/react"; // Re
 import { CompositeManager, togglePresenceOnTheList } from "composite-select"; // class, helpers, types (Item)
 import debounce from "composite-select/composite-select/debounce";
 
-import "composite-select/floating-label-pattern.css";
 import "composite-select/popover.css";
 import "composite-select/composition/selected-section/SelectedSectionManager.css";
 import "composite-select/composition/options-section/OptionsSectionManager.css";

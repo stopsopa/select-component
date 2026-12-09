@@ -1,4 +1,3 @@
-<link rel="stylesheet" href="../../floating-label-pattern.css" />
 <link rel="stylesheet" href="../../popover.css" />
 <link rel="stylesheet" href="../../composition/selected-section/SelectedSectionManager.css" />
 <link rel="stylesheet" href="../../composition/options-section/OptionsSectionManager.css" />
@@ -18,6 +17,7 @@
 <script type="module">
   import "../../composition/composite-select/composite-select.js";
   import { togglePresenceOnTheList } from "../../composition/composite-select/helpers.js";
+  import urlSelection from "./urlSelection.js";
 
   // the tags known so far: created ones are added here
   const known = ["angular", "preact", "react", "solid", "svelte", "vue"].map((label, i) => ({ id: i + 1, label }));
@@ -95,4 +95,22 @@
     mgr.selected.setSelected([]);
     show();
   });
+
+  // only for the demo page: the selection is kept in the url (?s1=react,my-tag) and restored after a reload
+  urlSelection(
+    1,
+    mgr,
+    // a tag is its label in the url: one which is not known (created before the reload) is created again
+    (labels) =>
+      [...new Set(labels.map((label) => label.toLowerCase().replace(/[<>&"]/g, "")))].filter(Boolean).map((label) => {
+        let tag = known.find((tag) => tag.label === label);
+        if (!tag) known.push((tag = { id: nextId++, label }));
+        return { ...tag };
+      }),
+    (list) => {
+      mgr.selected.setSelected(list);
+      show();
+    },
+    (tag) => tag.label,
+  );
 </script>

@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 import { CompositeManager, togglePresenceOnTheList } from "composite-select";
 import type { Item } from "composite-select";
+import { urlSelection } from "../../urlSelection.ts";
 
-import "composite-select/floating-label-pattern.css";
 import "composite-select/popover.css";
 import "composite-select/composition/selected-section/SelectedSectionManager.css";
 import "composite-select/composition/options-section/OptionsSectionManager.css";
@@ -46,6 +46,9 @@ export default function ClassOnly() {
     }
 
     select(mgr.selected.getSelected());
+
+    // only for the demo page: the selection is kept in the url (?s3=2,4) and restored after a reload
+    urlSelection(3, mgr, fruits, select);
 
     // when the element goes away
     return () => mgr.destroy();

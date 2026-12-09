@@ -4,7 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>OptionsSection WebComponent Attributes Demo</title>
-    <link rel="stylesheet" href="../../floating-label-pattern.css" />
     <!-- No meta tag or link tag here because we are injecting CSS via JS to avoid extra requests -->
     <style>
       body {
@@ -100,11 +99,9 @@
           // 1. If using a bundler like Vite/Webpack:
           // OptionsSection.cssText = (await import("./OptionsSectionManager.css?raw")).default;
 
-          const css1 = await fetch("../../floating-label-pattern.css").then(r => r.text());
-          // where floating-label-pattern.css is not needed really, but is here to show how to load multiple css files
 
           const css2 = await fetch("./OptionsSectionManager.css").then(r => r.text());
-          OptionsSection.cssText = css1 + "\n" + css2;
+          OptionsSection.cssText = css2;
         </script>
       </ace-editor>
       <hr />

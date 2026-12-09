@@ -1,4 +1,3 @@
-<link rel="stylesheet" href="../../floating-label-pattern.css" />
 <link rel="stylesheet" href="../../popover.css" />
 <link rel="stylesheet" href="../../composition/selected-section/SelectedSectionManager.css" />
 <link rel="stylesheet" href="../../composition/options-section/OptionsSectionManager.css" />
@@ -28,6 +27,7 @@
 <script type="module">
   import "../../composition/composite-select/composite-select.js";
   import { togglePresenceOnTheList } from "../../composition/composite-select/helpers.js";
+  import urlSelection from "./urlSelection.js";
 
   const element = document.getElementById("dropdown");
   const mgr = element.getManager();
@@ -49,4 +49,7 @@
   });
 
   mgr.selected.getSubscriber().bind("onClear", () => mgr.selected.setSelected([]));
+
+  // only for the demo page: the selection is kept in the url (?s2=2,4) and restored after a reload
+  urlSelection(2, mgr, mgr.options.getOptions());
 </script>

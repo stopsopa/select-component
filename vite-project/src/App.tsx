@@ -5,7 +5,6 @@ import OptionsSectionDemo from "./pages/OptionsSectionDemo";
 import SelectedSectionDemo from "./pages/SelectedSectionDemo";
 import UrlSerialiser from "./pages/UrlSerialiser";
 import ModURLSearchParamsComponent from "./pages/params/ModURLSearchParamsComponent";
-import "composite-select/floating-label-pattern.css";
 import "./App.css";
 
 function Home() {
