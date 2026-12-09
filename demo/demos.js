@@ -6,7 +6,7 @@ export const sourceUrl = (path) => `${github}/tree/main/${path}`;
 /** where the page of a demo is, relative to the root of the project */
 export const vanillaPage = (slug) => `demo/vanilla/${slug}.html`;
 export const reactPage = (slug) => `vite-project/dist/demo/react/${slug}.html`;
-/** html shown above an example, the same in both flavours (<alert-box>: loaded in the html of every page) */
+/** html shown above an example (left column, above its knobs), the same in both flavours (<alert-box>: loaded in the html of every page) */
 export function explanation(example) {
     return `<alert-box type="note">${example.text}</alert-box>`;
 }

@@ -45,7 +45,7 @@ export const sourceUrl = (path: string) => `${github}/tree/main/${path}`;
 export const vanillaPage = (slug: string) => `demo/vanilla/${slug}.html`;
 export const reactPage = (slug: string) => `vite-project/dist/demo/react/${slug}.html`;
 
-/** html shown above an example, the same in both flavours (<alert-box>: loaded in the html of every page) */
+/** html shown above an example (left column, above its knobs), the same in both flavours (<alert-box>: loaded in the html of every page) */
 export function explanation(example: Example): string {
   return `<alert-box type="note">${example.text}</alert-box>`;
 }

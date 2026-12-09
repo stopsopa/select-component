@@ -72,5 +72,11 @@ export const knobsConfig = {
   },
 };
 
+/**
+ * Query string of the "reset" link of a demo page: everything kept in the url back to its default,
+ * except the open tab (?t=2) - the reader stays on the example they are looking at
+ */
+export const resetSearch = (tab: number) => (tab > 0 ? `?${pageConfig.tab.key}=${pageConfig.tab.encode(tab)}` : "");
+
 /** one editor per example: h1, h2 ... / x1, x2 ... (number of the example, as on its tab) */
 export const codeKey = (key: string, example: number) => `${key}${example}`;

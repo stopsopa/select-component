@@ -140,7 +140,8 @@ its tab.
 | `u2=...` / `v2=...` | "Use it in your project" of example 2 edited: native JS / React | |
 
 Tabs and knobs add an entry to the browser history (the back button returns), typing does not.
-A value equal to its default is not in the url. "reset" in the navigation is the page without a query string.
+A value equal to its default is not in the url. "reset" in the navigation is the page with
+only `t` left: everything back to its default, the open tab stays (`resetSearch` in `demo/urlState.ts`).
 
 **"the same in React" / "the same in native JS"** is a link to the twin page with the whole current query
 string. `t`, `c` and `k` mean the same in both flavours, so the other page opens on the same tab with the same

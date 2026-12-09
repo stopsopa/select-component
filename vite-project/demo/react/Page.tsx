@@ -10,7 +10,7 @@ import "../../../demo/tabs/vanilla-tabs.css";
 
 import { demos, explanation, github, npm, sourceUrl, vanillaPage } from "../../../demo/demos.ts";
 import type { Demo, Example } from "../../../demo/demos.ts";
-import { codeConfig, codeKey, knobsConfig, pageConfig } from "../../../demo/urlState.ts";
+import { codeConfig, codeKey, knobsConfig, pageConfig, resetSearch } from "../../../demo/urlState.ts";
 import { applyKnobs, encodeKnobs, knobId, knobValues } from "../../../demo/knobs.ts";
 import { useReact } from "../../../demo/use.ts";
 import { techIcons, techNames } from "../../../demo/techIcons.ts";
@@ -113,42 +113,44 @@ function ExampleBody({
 
   return (
     <section className="example" id={`example-${example.name}`}>
-      <div className="text" dangerouslySetInnerHTML={{ __html: explanation(example) }} />
-      {example.knobs && (
-        <div className="gcp-css knobs">
-          {knobs.map((knob) => (
-            <div className="knob" key={knob.name}>
-              <span className="knob-label">{knob.label ?? knob.name}</span>
-              {knob.values.map((value) => (
-                <div className="radio-wrapper" key={String(value)}>
-                  <div className="radio-row">
-                    <input
-                      type="radio"
-                      name={`knob-${number}-${knob.name}`}
-                      id={knobId(number, knob.name, value)}
-                      value={String(value)}
-                      checked={values[knob.name] === value}
-                      onChange={() => {
-                        // edits of the code were made for other values: dropped
-                        setCode({ tsx: null, useTsx: null });
-                        setKnobs("knobs", encodeKnobs(knobs, { ...values, [knob.name]: value }));
-                      }}
-                    />
-                    <div className="content-cell">
-                      <label htmlFor={knobId(number, knob.name, value)}>{value === "" ? "(none)" : String(value)}</label>
+      <div className="columns">
+        <div className="side">
+          <div className="text" dangerouslySetInnerHTML={{ __html: explanation(example) }} />
+          {example.knobs && (
+            <div className="gcp-css knobs">
+              {knobs.map((knob) => (
+                <div className="knob" key={knob.name}>
+                  <span className="knob-label">{knob.label ?? knob.name}</span>
+                  {knob.values.map((value) => (
+                    <div className="radio-wrapper" key={String(value)}>
+                      <div className="radio-row">
+                        <input
+                          type="radio"
+                          name={`knob-${number}-${knob.name}`}
+                          id={knobId(number, knob.name, value)}
+                          value={String(value)}
+                          checked={values[knob.name] === value}
+                          onChange={() => {
+                            // edits of the code were made for other values: dropped
+                            setCode({ tsx: null, useTsx: null });
+                            setKnobs("knobs", encodeKnobs(knobs, { ...values, [knob.name]: value }));
+                          }}
+                        />
+                        <div className="content-cell">
+                          <label htmlFor={knobId(number, knob.name, value)}>{value === "" ? "(none)" : String(value)}</label>
+                        </div>
+                      </div>
                     </div>
-                  </div>
+                  ))}
                 </div>
               ))}
             </div>
-          ))}
-        </div>
-      )}
-      <div className="columns">
-        <div className="live" data-testid="live">
-          <KnobsContext.Provider value={values}>
-            <Component />
-          </KnobsContext.Provider>
+          )}
+          <div className="live" data-testid="live">
+            <KnobsContext.Provider value={values}>
+              <Component />
+            </KnobsContext.Provider>
+          </div>
         </div>
         {/* the open sub-tab is the same for every example, kept in the url (?c=1) */}
         <Tabs className="code-tabs" index={params.code} onChange={(index) => setParam("code", index)}>
@@ -216,8 +218,8 @@ export default function Page({ demo, examples }: { demo: Demo; examples: Loaded[
           {index + 1}. {demo.title}
         </h1>
         <span className="flavour">React</span>
-        {/* the page without its query string: every state kept in the url back to its default */}
-        <a href={`./${demo.slug}.html`} data-testid="reset">
+        {/* every state kept in the url back to its default, except the open tab (resetSearch) */}
+        <a href={`./${demo.slug}.html${resetSearch(Math.min(params.tab, demo.examples.length))}`} data-testid="reset">
           reset
         </a>
         <a href={root} data-testid="up">

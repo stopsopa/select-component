@@ -5,7 +5,7 @@ import type { LocationStore } from "../queryparams/core/locationStore.js";
 import vanillaTabs from "../tabs/vanilla-tabs.esm.js";
 
 import { demos, explanation, github, npm, reactPage, sourceUrl } from "../demos.ts";
-import { codeConfig, codeKey, knobsConfig, pageConfig } from "../urlState.ts";
+import { codeConfig, codeKey, knobsConfig, pageConfig, resetSearch } from "../urlState.ts";
 import { applyKnobs, encodeKnobs, knobId, knobValues } from "../knobs.ts";
 import type { Knob } from "../knobs.ts";
 import { useVanilla } from "../use.ts";
@@ -69,8 +69,8 @@ page.innerHTML = `
   <span class="tech-icon" role="img" title="${techNames.vanilla}" aria-label="${techNames.vanilla}" data-testid="tech-icon">${techIcons.vanilla}</span>
   <h1>${index + 1}. ${demo.title}</h1>
   <span class="flavour">native JS</span>
-  <!-- the page without its query string: every state kept in the url back to its default -->
-  <a href="./${demo.slug}.html" data-testid="reset">reset</a>
+  <!-- every state kept in the url back to its default, except the open tab (resetSearch) -->
+  <a id="reset" data-testid="reset">reset</a>
   <a href="${root}" data-testid="up">up ..</a>
   <a id="other-flavour" data-testid="other-flavour">the same in React</a>
   <a href="${root}docs/api.html">API</a>
@@ -105,6 +105,14 @@ const linkOtherFlavour = () => {
 onLocationChange(linkOtherFlavour);
 linkOtherFlavour();
 
+// "reset" keeps only the open tab
+const resetLink = page.querySelector<HTMLAnchorElement>("#reset")!;
+const linkReset = () => {
+  resetLink.href = `./${demo.slug}.html${resetSearch(openTab())}`;
+};
+onLocationChange(linkReset);
+linkReset();
+
 /** radios of the knobs of an example (gcp-css), the same markup as Page.tsx renders */
 function knobsHtml(n: number, knobs: Knob[]) {
   return `<div class="gcp-css knobs">${knobs
@@ -130,10 +138,12 @@ const sections = demo.examples.map((example, i) => {
   section.className = "example";
   section.id = `example-${example.name}`;
   section.innerHTML = `
-<div class="text">${explanation(example)}</div>
-${example.knobs ? knobsHtml(i + 1, example.knobs) : ""}
 <div class="columns">
-  <div class="live" data-testid="live"></div>
+  <div class="side">
+    <div class="text">${explanation(example)}</div>
+    ${example.knobs ? knobsHtml(i + 1, example.knobs) : ""}
+    <div class="live" data-testid="live"></div>
+  </div>
   <div data-vanilla-tabs class="code-tabs">
     <div data-buttons><span>Code of this demo</span><span>Use it in your project</span></div>
     <div data-tabs>
@@ -277,7 +287,7 @@ for (const [i, example] of demo.examples.entries()) {
   );
 
   if (example.knobs) {
-    const radios = Array.from(section.querySelectorAll<HTMLInputElement>(":scope > .knobs input"));
+    const radios = Array.from(section.querySelectorAll<HTMLInputElement>(".side > .knobs input"));
     const sync = () => {
       const values = knobs();
       for (const radio of radios) {
@@ -286,7 +296,7 @@ for (const [i, example] of demo.examples.entries()) {
     };
     sync();
     // radios -> url. Edits of the code were made for other values: dropped
-    section.querySelector(":scope > .knobs")!.addEventListener("change", (e) => {
+    section.querySelector(".side > .knobs")!.addEventListener("change", (e) => {
       const radio = e.target as HTMLInputElement;
       const name = radio.name.replace(`knob-${i + 1}-`, "");
       const knob = example.knobs!.find((k) => k.name === name)!;

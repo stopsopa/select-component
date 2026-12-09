@@ -186,6 +186,25 @@ for (const flavour of Object.keys(flavours) as Flavour[]) {
       .toMatch(flavour === "react" ? /selected-error=\{true\}/ : /selected-error="true"/);
   });
 
+  test(`${flavour}: "reset" keeps only the open tab, the code is right of the example`, async ({ page }) => {
+    await page.setViewportSize({ width: 800, height: 700 });
+    const live = await open(page, flavour, "states", "field", "&c=1");
+
+    await page.locator("#knob-1-error-true").check();
+    await expect(page).toHaveURL(/k1=/);
+
+    // two columns also in a narrow window: the explanation and the example left, the editor right
+    const left = (await page.locator("#example-field .side").boundingBox())!;
+    const right = (await page.locator("#example-field .code-tabs").boundingBox())!;
+    expect(right.x).toBeGreaterThanOrEqual(left.x + left.width);
+    expect(Math.abs(right.y - left.y)).toBeLessThan(2);
+    await expect(page.locator("#example-field .side alert-box")).toBeVisible();
+
+    await page.getByTestId("reset").click();
+    await expect(page).toHaveURL(/\.html\?t=1$/);
+    await expect(live.locator(".selected-section")).not.toHaveClass(/error/);
+  });
+
   test(`${flavour}: states / dropdown restored from the url`, async ({ page }) => {
     // position=bottom, offset=8px, max-height=140px, show-filter=false, show-footer=false
     const live = await open(page, flavour, "states", "dropdown", "&k2=bottom,8px,140px,false,false");

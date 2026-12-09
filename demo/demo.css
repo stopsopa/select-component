@@ -127,11 +127,18 @@ kbd {
 [data-vanilla-tabs] > [data-tabs] > div {
   padding: 14px;
 }
+/*
+  an example: on the left its explanation, knobs and the running component (.side), on the right its code.
+  Always two columns (minmax(0, ...): the editor shrinks instead of pushing the code below the example)
+*/
 .columns {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 24px;
   align-items: start;
+}
+.side {
+  min-width: 0;
 }
 /* where the example is rendered. Tall enough for an open dropdown not to cover the code below on a narrow screen */
 .live {
@@ -255,7 +262,7 @@ kbd {
   content: "● ";
 }
 
-/* explanation above an example (<alert-box>) */
+/* explanation above an example (<alert-box>), in the left column */
 .text alert-box {
   margin: 0 0 10px;
 }
