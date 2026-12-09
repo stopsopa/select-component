@@ -1,0 +1,80 @@
+<link rel="stylesheet" href="../../floating-label-pattern.css" />
+<link rel="stylesheet" href="../../popover.css" />
+<link rel="stylesheet" href="../../composition/selected-section/SelectedSectionManager.css" />
+<link rel="stylesheet" href="../../composition/options-section/OptionsSectionManager.css" />
+
+<composite-select
+  id="events"
+  style="display: block; max-width: 420px"
+  selected-label="Fruits"
+></composite-select>
+
+<pre class="out" id="events-out" style="margin-top: 330px"></pre>
+
+<script type="module">
+  import "../../composition/composite-select/composite-select.js";
+  import { togglePresenceOnTheList } from "../../composition/composite-select/helpers.js";
+
+  const fruits = [
+    { id: 1, label: "Apple" },
+    { id: 2, label: "Banana" },
+    { id: 3, label: "Cherry" },
+    { id: 4, label: "Grape" },
+    { id: 5, label: "Mango" },
+  ];
+
+  const mgr = document.getElementById("events").getManager();
+  const out = document.getElementById("events-out");
+
+  // one line per event, the newest first. Arguments shortened to what matters
+  function log(name, ...args) {
+    const text = args.map((arg) => {
+      if (arg instanceof Event) return `${arg.type}${arg.key ? ` ${arg.key}` : ""}`;
+      if (Array.isArray(arg)) return `[${arg.map((item) => item.label)}]`;
+      if (arg && typeof arg === "object") return "id" in arg ? arg.label : "{...}";
+      return JSON.stringify(arg);
+    });
+    out.textContent = `${name}(${text.join(", ")})\n${out.textContent}`.slice(0, 2000);
+  }
+
+  // any number of listeners per event. bind() returns a function which removes the listener
+  const events = {
+    selected: ["onFocus", "onInputChange", "onDelete", "onClear", "onChange", "onComponentChange"],
+    options: ["onFocus", "onInputChange", "onItemPick", "onOk", "onCancel", "onHighlightChange", "onClear", "onComponentChange"],
+    container: ["onClose"],
+  };
+  for (const [part, names] of Object.entries(events)) {
+    for (const name of names) {
+      mgr[part].getSubscriber().bind(name, (...args) => log(`${part}.${name}`, ...args));
+    }
+  }
+
+  // the component itself: a multi-select with a filter, closed with OK / Cancel
+  function show() {
+    const search = mgr.options.getValue().trim().toLowerCase();
+    const ids = mgr.selected.getSelected().map((item) => item.id);
+    mgr.options.setOptions(
+      fruits
+        .filter((fruit) => fruit.label.toLowerCase().includes(search))
+        .map((fruit) => ({ ...fruit, selected: ids.includes(fruit.id) })),
+    );
+  }
+
+  show();
+
+  function select(list) {
+    mgr.selected.setSelected(list);
+    show();
+  }
+
+  mgr.options.getSubscriber().bind("onInputChange", show);
+  mgr.options.getSubscriber().bind("onItemPick", (item) => {
+    select(togglePresenceOnTheList(mgr.selected.getSelected(), item));
+  });
+  mgr.options.getSubscriber().bind("onOk", () => mgr.container.hide());
+  mgr.options.getSubscriber().bind("onCancel", () => mgr.container.hide());
+  mgr.selected.getSubscriber().bind("onDelete", (id) => {
+    select(mgr.selected.getSelected().filter((item) => String(item.id) !== id));
+  });
+  mgr.selected.getSubscriber().bind("onClear", () => select([]));
+</script>

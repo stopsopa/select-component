@@ -1,0 +1,56 @@
+<link rel="stylesheet" href="../../floating-label-pattern.css" />
+<link rel="stylesheet" href="../../popover.css" />
+<link rel="stylesheet" href="../../composition/selected-section/SelectedSectionManager.css" />
+<link rel="stylesheet" href="../../composition/options-section/OptionsSectionManager.css" />
+
+<composite-select
+  id="value"
+  style="display: block; max-width: 420px"
+  selected-label="Fruits"
+  selected-selected='[
+    { "id": 2, "label": "Banana" },
+    { "id": 4, "label": "Grape" }
+  ]'
+  options-show-filter="false"
+  options-show-footer="false"
+  container-position="bottom"
+></composite-select>
+
+<pre class="out" id="value-out"></pre>
+
+<script type="module">
+  import "../../composition/composite-select/composite-select.js";
+  import { togglePresenceOnTheList } from "../../composition/composite-select/helpers.js";
+
+  const fruits = [
+    { id: 1, label: "Apple" },
+    { id: 2, label: "Banana" },
+    { id: 3, label: "Cherry" },
+    { id: 4, label: "Grape" },
+    { id: 5, label: "Mango" },
+  ];
+
+  const mgr = document.getElementById("value").getManager();
+  const out = document.getElementById("value-out");
+
+  // after every change of the selection, whatever caused it
+  mgr.selected.getSubscriber().bind("onChange", (selected) => {
+    out.textContent = JSON.stringify(selected.map(({ id, label }) => ({ id, label })));
+    // the marks in the list follow the selection
+    const ids = selected.map((item) => item.id);
+    mgr.options.setOptions(fruits.map((fruit) => ({ ...fruit, selected: ids.includes(fruit.id) })));
+  });
+
+  // setSelected() fires onChange: called once with the initial value, it fills the list and the output
+  mgr.selected.setSelected(mgr.selected.getSelected());
+
+  mgr.options.getSubscriber().bind("onItemPick", (item) => {
+    mgr.selected.setSelected(togglePresenceOnTheList(mgr.selected.getSelected(), item));
+  });
+
+  mgr.selected.getSubscriber().bind("onDelete", (id) => {
+    mgr.selected.setSelected(mgr.selected.getSelected().filter((item) => String(item.id) !== id));
+  });
+
+  mgr.selected.getSubscriber().bind("onClear", () => mgr.selected.setSelected([]));
+</script>

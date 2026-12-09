@@ -1,0 +1,82 @@
+<link rel="stylesheet" href="../../floating-label-pattern.css" />
+<link rel="stylesheet" href="../../popover.css" />
+<link rel="stylesheet" href="../../composition/selected-section/SelectedSectionManager.css" />
+<link rel="stylesheet" href="../../composition/options-section/OptionsSectionManager.css" />
+
+<composite-select
+  id="remote"
+  style="display: block; max-width: 420px"
+  selected-label="Scientists"
+  options-label="Search on the server..."
+  options-max-height="260px"
+  options-show-footer="false"
+></composite-select>
+
+<script type="module">
+  import "../../composition/composite-select/composite-select.js";
+  import { togglePresenceOnTheList } from "../../composition/composite-select/helpers.js";
+  import debounce from "../../composition/composite-select/debounce.js";
+
+  // stands in for the server: the first 8 matches, after 700 ms.
+  // In a project: const response = await fetch(`/api/people?q=${encodeURIComponent(text)}`); return response.json();
+  const names =
+    "Archimedes Babbage Bohr Boole Copernicus Curie Darwin Dirac Einstein Euclid Euler Faraday Fermi Feynman Franklin Galileo Gauss Goodall Hawking Heisenberg Hopper Hubble Kepler Lovelace Maxwell Mendel Newton Noether Pascal Pasteur Planck Ramanujan Sagan Tesla Turing".split(
+      " ",
+    );
+  async function searchOnServer(text) {
+    await new Promise((resolve) => setTimeout(resolve, 700));
+    return names
+      .map((label, i) => ({ id: i + 1, label }))
+      .filter((person) => person.label.toLowerCase().includes(text.trim().toLowerCase()))
+      .slice(0, 8);
+  }
+
+  const mgr = document.getElementById("remote").getManager();
+
+  // what the server returned last: the list is marked again from it when the selection changes
+  let found = [];
+
+  function show() {
+    const ids = mgr.selected.getSelected().map((item) => item.id);
+    mgr.options.setOptions(found.map((person) => ({ ...person, selected: ids.includes(person.id) })));
+  }
+
+  function busy(on) {
+    mgr.selected.setLoading(on); // loader in the field
+    mgr.options.setLoading(on); // loader in the filter
+    mgr.options.setDisabled(on); // the stale list can not be picked from
+  }
+
+  let lastRequest = 0;
+
+  async function load() {
+    const request = ++lastRequest;
+    busy(true);
+    const result = await searchOnServer(mgr.options.getValue());
+    // a newer request was sent in the meantime: this answer is out of date
+    if (request !== lastRequest) return;
+    found = result;
+    show();
+    busy(false);
+  }
+
+  load();
+
+  // one request 300 ms after the last keystroke, not one per key
+  mgr.options.getSubscriber().bind("onInputChange", debounce(load, 300));
+
+  mgr.options.getSubscriber().bind("onItemPick", (item) => {
+    mgr.selected.setSelected(togglePresenceOnTheList(mgr.selected.getSelected(), item));
+    show();
+  });
+
+  mgr.selected.getSubscriber().bind("onDelete", (id) => {
+    mgr.selected.setSelected(mgr.selected.getSelected().filter((item) => String(item.id) !== id));
+    show();
+  });
+
+  mgr.selected.getSubscriber().bind("onClear", () => {
+    mgr.selected.setSelected([]);
+    show();
+  });
+</script>

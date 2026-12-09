@@ -1,0 +1,65 @@
+<link rel="stylesheet" href="../../floating-label-pattern.css" />
+<link rel="stylesheet" href="../../popover.css" />
+<link rel="stylesheet" href="../../composition/selected-section/SelectedSectionManager.css" />
+<link rel="stylesheet" href="../../composition/options-section/OptionsSectionManager.css" />
+
+<composite-select
+  id="footer"
+  style="display: block; max-width: 420px"
+  selected-label="Fruits"
+  options-show-filter="false"
+  options-show-footer="true"
+  container-position="bottom"
+></composite-select>
+
+<script type="module">
+  import "../../composition/composite-select/composite-select.js";
+
+  const fruits = [
+    { id: 1, label: "Apple" },
+    { id: 2, label: "Banana" },
+    { id: 3, label: "Cherry" },
+    { id: 4, label: "Grape" },
+    { id: 5, label: "Mango" },
+  ];
+
+  const mgr = document.getElementById("footer").getManager();
+
+  // the draft: the list marked exactly as the field is
+  function resetDraft() {
+    const ids = mgr.selected.getSelected().map((item) => item.id);
+    mgr.options.setOptions(fruits.map((fruit) => ({ ...fruit, selected: ids.includes(fruit.id) })));
+  }
+
+  resetDraft();
+
+  // the field got focus (the component opens the dropdown itself): start from what is selected
+  mgr.selected.getSubscriber().bind("onFocus", resetDraft);
+
+  // a pick changes only the mark of that option
+  mgr.options.getSubscriber().bind("onItemPick", (item) => {
+    mgr.options.setOptions(
+      mgr.options.getOptions().map((option) => (option.id === item.id ? { ...option, selected: !option.selected } : option)),
+    );
+  });
+
+  // OK: the marked options become the selection
+  mgr.options.getSubscriber().bind("onOk", () => {
+    mgr.selected.setSelected(mgr.options.getOptions().filter((option) => option.selected));
+    mgr.container.hide();
+  });
+
+  // Cancel: just close, the draft is rebuilt on the next focus
+  mgr.options.getSubscriber().bind("onCancel", () => mgr.container.hide());
+
+  // changes made in the field are immediate
+  mgr.selected.getSubscriber().bind("onDelete", (id) => {
+    mgr.selected.setSelected(mgr.selected.getSelected().filter((item) => String(item.id) !== id));
+    resetDraft();
+  });
+
+  mgr.selected.getSubscriber().bind("onClear", () => {
+    mgr.selected.setSelected([]);
+    resetDraft();
+  });
+</script>

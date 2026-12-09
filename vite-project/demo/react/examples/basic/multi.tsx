@@ -1,0 +1,44 @@
+import { useMemo, useState } from "react";
+import { CompositeSelect } from "composite-select/composite-select/react";
+import { togglePresenceOnTheList } from "composite-select";
+import type { Item } from "composite-select";
+
+import "composite-select/floating-label-pattern.css";
+import "composite-select/popover.css";
+import "composite-select/composition/selected-section/SelectedSectionManager.css";
+import "composite-select/composition/options-section/OptionsSectionManager.css";
+
+const fruits: Item[] = [
+  { id: 1, label: "Apple" },
+  { id: 2, label: "Banana" },
+  { id: 3, label: "Cherry" },
+  { id: 4, label: "Grape" },
+  { id: 5, label: "Mango" },
+];
+
+export default function Multi() {
+  const [selected, setSelected] = useState<Item[]>([]);
+
+  // the options, each with its flag: the list shows which ones are selected
+  const options = useMemo(() => {
+    const ids = selected.map((item) => item.id);
+    return fruits.map((fruit) => ({ ...fruit, selected: ids.includes(fruit.id) }));
+  }, [selected]);
+
+  return (
+    <CompositeSelect
+      style={{ display: "block", maxWidth: 420 }}
+      selected-label="Fruits"
+      selected-selected={selected}
+      // the × of one item. The id comes from the html: always a string
+      selected-onDelete={(id) => setSelected(selected.filter((item) => String(item.id) !== id))}
+      selected-onClear={() => setSelected([])}
+      options-options={options}
+      options-show-filter={false}
+      options-show-footer={false}
+      // adds the item when it is not selected, removes it when it is. The dropdown stays open
+      options-onItemPick={(item) => setSelected(togglePresenceOnTheList(selected, item))}
+      container-position="bottom"
+    />
+  );
+}

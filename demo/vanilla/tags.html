@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-demo="tags">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>tags (native JS) - composite-select</title>
+    <!-- look of the frame: radios of the knobs (class gcp-css). The examples load it themselves too -->
+    <link rel="stylesheet" href="../../floating-label-pattern.css" />
+    <link rel="stylesheet" href="../tabs/vanilla-tabs.css" />
+    <link rel="stylesheet" href="../demo.css" />
+    <!-- <ace-editor> web component, Ace itself is loaded by it from data-main-ace -->
+    <script
+      type="module"
+      src="https://stopsopa.github.io/ace-editor-webcomponent/ace-web-component.js"
+      data-main-ace="https://cdnjs.cloudflare.com/ajax/libs/ace/1.43.3/ace.min.js"
+    ></script>
+    <!-- lz-string from cdn: window.LZString - edited code of the examples is kept in the url compressed -->
+    <script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js"></script>
+    <!-- <alert-box> web component -->
+    <script src="https://stopsopa.github.io/alert-webcomponent/alert-box.js"></script>
+  </head>
+  <body>
+    <!--
+      No bundler, no framework: page.js (page.ts transpiled by demo/transpile.ts) renders the texts from
+      ../demos.js and injects the examples of this page: plain html files from ./examples/tags/*.htm
+    -->
+    <div id="page"></div>
+    <script type="module" src="./page.js"></script>
+  </body>
+</html>

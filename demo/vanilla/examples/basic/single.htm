@@ -1,0 +1,40 @@
+<link rel="stylesheet" href="../../floating-label-pattern.css" />
+<link rel="stylesheet" href="../../popover.css" />
+<link rel="stylesheet" href="../../composition/selected-section/SelectedSectionManager.css" />
+<link rel="stylesheet" href="../../composition/options-section/OptionsSectionManager.css" />
+
+<composite-select
+  id="single"
+  style="display: block; max-width: 420px"
+  selected-label="Fruit"
+  options-show-filter="false"
+  options-show-footer="false"
+  container-position="bottom"
+  options-options='[
+    { "id": 1, "label": "Apple" },
+    { "id": 2, "label": "Banana" },
+    { "id": 3, "label": "Cherry" },
+    { "id": 4, "label": "Grape" },
+    { "id": 5, "label": "Mango" }
+  ]'
+></composite-select>
+
+<script type="module">
+  import "../../composition/composite-select/composite-select.js";
+
+  // the manager: every setter, getter and event of the component
+  const mgr = document.getElementById("single").getManager();
+
+  // an option was clicked: the component only reports it, this handler decides what it means
+  mgr.options.getSubscriber().bind("onItemPick", (item) => {
+    // a copy: setSelected() marks the objects it gets with selected: true
+    mgr.selected.setSelected([{ ...item }]);
+    mgr.container.hide();
+  });
+
+  // the × of the selected item
+  mgr.selected.getSubscriber().bind("onDelete", () => mgr.selected.setSelected([]));
+
+  // the clear button of the field
+  mgr.selected.getSubscriber().bind("onClear", () => mgr.selected.setSelected([]));
+</script>

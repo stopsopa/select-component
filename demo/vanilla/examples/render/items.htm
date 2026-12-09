@@ -1,0 +1,72 @@
+<link rel="stylesheet" href="../../floating-label-pattern.css" />
+<link rel="stylesheet" href="../../popover.css" />
+<link rel="stylesheet" href="../../composition/selected-section/SelectedSectionManager.css" />
+<link rel="stylesheet" href="../../composition/options-section/OptionsSectionManager.css" />
+
+<composite-select
+  id="items"
+  style="display: block; max-width: 420px"
+  selected-label="Countries"
+  options-max-height="280px"
+  options-show-filter="false"
+  options-show-footer="false"
+  container-position="bottom"
+></composite-select>
+
+<script type="module">
+  import "../../composition/composite-select/composite-select.js";
+  import { togglePresenceOnTheList } from "../../composition/composite-select/helpers.js";
+
+  // items are your objects: id and label are required, the rest is for you
+  const countries = [
+    { id: 1, label: "Brazil", flag: "🇧🇷", capital: "Brasília" },
+    { id: 2, label: "Canada", flag: "🇨🇦", capital: "Ottawa" },
+    { id: 3, label: "France", flag: "🇫🇷", capital: "Paris" },
+    { id: 4, label: "Iceland", flag: "🇮🇸", capital: "Reykjavík" },
+    { id: 5, label: "Japan", flag: "🇯🇵", capital: "Tokyo" },
+    { id: 6, label: "Norway", flag: "🇳🇴", capital: "Oslo" },
+    { id: 7, label: "Poland", flag: "🇵🇱", capital: "Warsaw" },
+    { id: 8, label: "Portugal", flag: "🇵🇹", capital: "Lisbon" },
+  ];
+
+  const mgr = document.getElementById("items").getManager();
+
+  // one option. A string of html: the component adds class="element" and data-id to its root itself
+  mgr.options.setRenderItem(
+    (item) => `
+      <div style="display: flex; align-items: center; gap: 10px">
+        <span style="font-size: 22px">${item.flag}</span>
+        <span style="flex: 1">
+          <strong>${item.label}</strong><br />
+          <small style="color: #5f6368">capital: ${item.capital}</small>
+        </span>
+        <span>${item.selected ? "✓" : ""}</span>
+      </div>`,
+  );
+
+  // one selected item: always an element. Here the default one, decorated
+  mgr.selected.setRenderItem((item, defaultRender) => {
+    const element = defaultRender(item); // <div class="element" data-id><label /><div data-remove /></div>
+    element.prepend(`${item.flag} `);
+    element.title = `capital: ${item.capital}`;
+    return element;
+  });
+
+  function select(list) {
+    mgr.selected.setSelected(list);
+    const ids = list.map((item) => item.id);
+    mgr.options.setOptions(countries.map((country) => ({ ...country, selected: ids.includes(country.id) })));
+  }
+
+  select([{ ...countries[3] }]);
+
+  mgr.options.getSubscriber().bind("onItemPick", (item) => {
+    select(togglePresenceOnTheList(mgr.selected.getSelected(), item));
+  });
+
+  mgr.selected.getSubscriber().bind("onDelete", (id) => {
+    select(mgr.selected.getSelected().filter((item) => String(item.id) !== id));
+  });
+
+  mgr.selected.getSubscriber().bind("onClear", () => select([]));
+</script>

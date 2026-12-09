@@ -113,72 +113,42 @@ export const CompositeSelect = React.forwardRef((props, ref) => {
         }
     }, [selectedSelected, optionsOptions]);
     const wcProps = { ...rest, ref: setRef };
+    /**
+     * Boolean props -> attributes of the web component.
+     *   true       ="true"
+     *   false      ="false"   explicit: some of them are on by default (show-input, show-delete, show-footer,
+     *                          show-filter), a removed attribute would mean "on" for them when the element mounts
+     *   undefined  no attribute: the default of the web component
+     */
+    const bool = (name, value) => {
+        if (value === undefined || value === null) {
+            delete wcProps[name];
+        }
+        else {
+            wcProps[name] = String(value) === "true" ? "true" : "false";
+        }
+    };
     // Map selected-* attributes
-    if (String(selectedShowInput) === "true") {
-        wcProps["selected-show-input"] = "true";
-    }
-    else {
-        delete wcProps["selected-show-input"];
-    }
+    bool("selected-show-input", selectedShowInput);
     if (selectedValue !== undefined)
         wcProps["selected-value"] = selectedValue;
     if (selectedLabel !== undefined)
         wcProps["selected-label"] = selectedLabel;
-    if (String(selectedDisabled) === "true") {
-        wcProps["selected-disabled"] = "true";
-    }
-    else {
-        delete wcProps["selected-disabled"];
-    }
-    if (String(selectedError) === "true") {
-        wcProps["selected-error"] = "true";
-    }
-    else {
-        delete wcProps["selected-error"];
-    }
-    if (String(selectedLoading) === "true") {
-        wcProps["selected-loading"] = "true";
-    }
-    else {
-        delete wcProps["selected-loading"];
-    }
-    if (String(selectedShowDelete) === "true") {
-        wcProps["selected-show-delete"] = "true";
-    }
-    else {
-        delete wcProps["selected-show-delete"];
-    }
+    bool("selected-disabled", selectedDisabled);
+    bool("selected-error", selectedError);
+    bool("selected-loading", selectedLoading);
+    bool("selected-show-delete", selectedShowDelete);
     // Map options-* attributes
-    if (String(optionsLoading) === "true") {
-        wcProps["options-loading"] = "true";
-    }
-    else {
-        delete wcProps["options-loading"];
-    }
+    bool("options-loading", optionsLoading);
     if (optionsValue !== undefined)
         wcProps["options-value"] = optionsValue;
     if (optionsLabel !== undefined)
         wcProps["options-label"] = optionsLabel;
-    if (String(optionsDisabled) === "true") {
-        wcProps["options-disabled"] = "true";
-    }
-    else {
-        delete wcProps["options-disabled"];
-    }
+    bool("options-disabled", optionsDisabled);
     if (optionsMaxHeight !== undefined)
         wcProps["options-max-height"] = optionsMaxHeight;
-    if (String(optionsShowFooter) === "true") {
-        wcProps["options-show-footer"] = "true";
-    }
-    else {
-        delete wcProps["options-show-footer"];
-    }
-    if (String(optionsFilter) === "true") {
-        wcProps["options-show-filter"] = "true";
-    }
-    else {
-        delete wcProps["options-show-filter"];
-    }
+    bool("options-show-footer", optionsShowFooter);
+    bool("options-show-filter", optionsFilter);
     // Map container-* attributes
     if (containerPosition !== undefined)
         wcProps["container-position"] = containerPosition;

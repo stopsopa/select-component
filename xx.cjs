@@ -38,7 +38,7 @@ EEE
       source: false,
       confirm: false,
     },
-    [`server`]: {
+    [`dev`]: {
       command: `
 set -e      
 /bin/bash .env.sh      
@@ -137,6 +137,25 @@ cat <<EEE
 EEE
       `,
       description: "Transpile choice.js/select.ts to choice.js/select.js",
+      source: false,
+      confirm: false,
+    },
+    [`demo`]: {
+      command: `
+set -e
+cat <<EEE
+
+  Demo pages linked from index.html (see DEV.md "demo pages"):
+
+    native JS:  demo/vanilla/*.html          served as they are, their glue (demo/*.ts) is transpiled here
+    React:      vite-project/demo/react/     built by vite: (cd vite-project && npm run build)
+
+  http://0.0.0.0:5678/
+
+EEE
+node demo/transpile.ts --watch
+      `,
+      description: "Transpile demo/*.ts -> demo/*.js and watch",
       source: false,
       confirm: false,
     },

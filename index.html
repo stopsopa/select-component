@@ -2,82 +2,295 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./demo/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-    <link rel="stylesheet" href="floating-label-pattern.css" />
-    <link rel="preconnect" href="https://rsms.me/" />
-    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+    <title>composite-select - demos</title>
+    <!-- gcp-css: the checkbox of the "Skill" tab -->
+    <link rel="stylesheet" href="./floating-label-pattern.css" />
+    <link rel="stylesheet" href="./demo/tabs/vanilla-tabs.css" />
+    <link rel="stylesheet" href="./demo/demo.css" />
     <style>
-      .g-inter {
-        font-family: Inter, sans-serif;
-        font-feature-settings:
-          "liga" 1,
-          "calt" 1,
-          /* fix for Chrome */ "zero",
-          "ss01";
-      }
-      body {
-        padding: 10px 30px;
-      }
-
-      :root {
-        font-family: "Inter", sans-serif;
-      }
-      @supports (font-variation-settings: normal) {
-        :root {
-          font-family: "Inter var", sans-serif;
-          font-feature-settings:
-            "liga" 1,
-            "calt" 1,
-            /* fix for Chrome */ "zero",
-            "ss01";
+      @media print {
+        github-ribbon {
+          display: none;
         }
       }
     </style>
-  </head>
-  <body>
-    <h2>Main repo</h2>
-    <ul>
-      <li>
-        <a href="https://stopsopa.github.io/select-component-sandbox/list.html" class="gcp-css"
-          >Sandbox Github repository WARNING: SIMPLEST REACT USE EXAMPLE IS HERE</a
-        >
-      </li>
-      <li>
-        <a href="docs/api.html" class="gcp-css">API Reference</a>
-      </li>
-      <li>
-        <a href="https://www.npmjs.com/package/composite-select" class="gcp-css">NPM</a>
-      </li>
-      <!-- <li><a href="" class="gcp-css"></a></li>
-      <li><a href="" class="gcp-css"></a></li>
-      <li><a href="" class="gcp-css"></a></li>
-      <li><a href="" class="gcp-css"></a></li> -->
-    </ul>
-    <hr />
-
-    <ul>
-      <li>
-        <a href="composition/options-section/_list.html" class="gcp-css">composition/options-section/_list.html</a>
-      </li>
-      <li>
-        <a href="composition/selected-section/_list.html" class="gcp-css">composition/selected-section/_list.html</a>
-      </li>
-      <li>
-        <a href="composition/composite-select/_list.html" class="gcp-css">composition/composite-select/_list.html</a>
-      </li>
-      <li>
-        <a href="vite-project/dist/" class="gcp-css">React wrappers demos</a>
-      </li>
-    </ul>
-
+    <!-- <ace-editor> web component, Ace itself is loaded by it from data-main-ace -->
+    <script
+      type="module"
+      src="https://stopsopa.github.io/ace-editor-webcomponent/ace-web-component.js"
+      data-main-ace="https://cdnjs.cloudflare.com/ajax/libs/ace/1.43.3/ace.min.js"
+    ></script>
     <script
       src="https://cdn.jsdelivr.net/gh/MarketingPipeline/GitHub-Ribbon-Web-Component/dist/github-ribbon-wc.min.js"
       defer
     ></script>
-
+  </head>
+  <body>
     <github-ribbon link="https://github.com/stopsopa/select-component" type="right" color="#679d2c"
       >Fork me on GitHub</github-ribbon
     >
+    <div class="home">
+      <h1>composite-select</h1>
+      <p>
+        A headless replacement of <code>&lt;select&gt;</code>: multi-select, search, tags, remote data. It draws the
+        field and the dropdown and reports what the user did. What a click means is decided by your code, so one
+        component covers all of those cases. The dropdown is a native popover, placed with CSS anchor positioning.
+      </p>
+      <p>
+        Every demo exists in two flavours with the same behaviour: plain HTML / JavaScript (native ES modules, the
+        <code>&lt;composite-select&gt;</code> web component, no bundler) and React. Each page links to the same demo in
+        the other flavour, in the same state. The code shown next to an example is the code which runs, and its second
+        tab is the complete snippet for your project.
+      </p>
+
+      <!-- tabs: https://github.com/stopsopa/tabs - the open tab is kept in the url (?t=1) by demo/home.ts -->
+      <div data-vanilla-tabs id="tabs">
+        <div data-buttons>
+          <span data-testid="tab-demos">Demos</span>
+          <span data-testid="tab-install">Install</span>
+          <span data-testid="tab-skill">Skill</span>
+          <span data-testid="tab-dev">Development pages</span>
+        </div>
+        <div data-tabs>
+          <div>
+            <p>Read them in order: from the simplest select to a tag input. Each page adds one thing.</p>
+            <!-- filled by demo/home.ts from the registry of the demos: demo/demos.ts -->
+            <table id="demos">
+              <thead>
+                <tr>
+                  <th>Demo</th>
+                  <th><span class="th" id="th-react"></span></th>
+                  <th><span class="th" id="th-vanilla"></span></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div>
+            <p>
+              One package for both flavours:
+              <a href="https://www.npmjs.com/package/composite-select" target="_blank">composite-select</a> on npm. It
+              needs four stylesheets (all in the package) and a browser with the Popover API and CSS anchor positioning:
+              Chrome / Edge 125+, Safari 26+, Firefox 147+.
+            </p>
+
+            <h2>Native JS: nothing to install</h2>
+            <p>
+              A complete page. The web component and its styles come from a cdn as native ES modules. This is the first
+              example of the first demo, see it
+              <a href="./demo/vanilla/basic.html?t=1">running</a>.
+            </p>
+            <div class="snippet">
+              <ace-editor id="install-vanilla" lang="html" readonly></ace-editor>
+            </div>
+
+            <h2>React</h2>
+            <div class="snippet">
+              <ace-editor lang="sh" readonly>
+                <script type="ace">
+                  npm install composite-select
+                </script>
+              </ace-editor>
+            </div>
+            <p>
+              A complete component, the same example in React (<a href="./vite-project/dist/demo/react/basic.html?t=1"
+                >running</a
+              >). The React component is a thin wrapper around the web component: the same attributes as props, events
+              as props too.
+            </p>
+            <div class="snippet">
+              <ace-editor id="install-react" lang="tsx" readonly></ace-editor>
+            </div>
+
+            <h2>With a bundler, without React</h2>
+            <div class="snippet">
+              <ace-editor lang="javascript" readonly>
+                <script type="ace">
+                  // npm install composite-select
+
+                  // registers the <composite-select> element
+                  import "composite-select/composite-select/composite-select";
+
+                  // or no custom element at all: the class behind it
+                  import { CompositeManager } from "composite-select";
+
+                  import "composite-select/floating-label-pattern.css";
+                  import "composite-select/popover.css";
+                  import "composite-select/composition/selected-section/SelectedSectionManager.css";
+                  import "composite-select/composition/options-section/OptionsSectionManager.css";
+                </script>
+              </ace-editor>
+            </div>
+          </div>
+          <div>
+            <h2 style="margin-top: 0">Install the agent skill</h2>
+            <div class="gcp-css skill-global">
+              <div class="checkbox-wrapper">
+                <div class="checkbox-row">
+                  <input type="checkbox" id="skill-global" data-testid="skill-global" />
+                  <div class="content-cell">
+                    <label for="skill-global">Install globally (-g)</label>
+                    <div class="helper-text">Adds -g at the end of every npx skills add command below.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p>
+              The skill teaches your coding agent (Claude Code, Codex, Cursor ...) to add
+              <code>&lt;composite-select&gt;</code> to your project, in native JS or React: how to load the package,
+              which handlers make it a single select, a multi-select, a search or a tag input, and what to avoid. It is
+              one <code>SKILL.md</code>, the library itself comes from npm.
+            </p>
+            <div class="snippet">
+              <ace-editor id="skill-install" lang="sh" readonly>
+                <script type="ace">
+                  # in your project (asks for which agents)
+                  npx skills add stopsopa/select-component
+
+                  # globally (all your projects), for Claude Code, no questions
+                  npx skills add stopsopa/select-component -a claude-code universal -y
+                </script>
+              </ace-editor>
+            </div>
+            <!-- commands in read-only inputs (selected on focus) + copy button, "copied" tooltip: demo/home.ts -->
+            <ul class="skill-list">
+              <li class="skill-label">name of the skill (to tell your agent to use it):</li>
+              <li class="skill">
+                <input type="text" readonly value="composite-select" size="18" aria-label="name of the skill" />
+                <button type="button" class="copy" data-copy="composite-select" title="copy" aria-label="copy">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="9" y="9" width="12" height="12" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                </button>
+              </li>
+              <li class="skill-label">in your project (asks for which agents):</li>
+              <li class="skill">
+                <input
+                  type="text"
+                  readonly
+                  value="npx skills add stopsopa/select-component"
+                  size="42"
+                  data-skill-cmd
+                  aria-label="install command, in your project"
+                />
+                <button
+                  type="button"
+                  class="copy"
+                  data-copy="npx skills add stopsopa/select-component"
+                  title="copy"
+                  aria-label="copy"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="9" y="9" width="12" height="12" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                </button>
+              </li>
+              <li class="skill-label">globally (all your projects), for Claude Code, no questions:</li>
+              <li class="skill">
+                <input
+                  type="text"
+                  readonly
+                  value="npx skills add stopsopa/select-component -a claude-code universal -y"
+                  size="70"
+                  data-skill-cmd
+                  aria-label="install command, globally for Claude Code"
+                />
+                <button
+                  type="button"
+                  class="copy"
+                  data-copy="npx skills add stopsopa/select-component -a claude-code universal -y"
+                  title="copy"
+                  aria-label="copy"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="9" y="9" width="12" height="12" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                </button>
+              </li>
+              <li class="github">
+                GitHub:
+                <a
+                  href="https://github.com/stopsopa/select-component/tree/main/skills/composite-select"
+                  target="_blank"
+                  title="skills/composite-select on GitHub"
+                  >skills/composite-select/</a
+                >
+              </li>
+            </ul>
+            <span id="skill-copied" popover="manual" class="skill-copied" role="status">copied</span>
+          </div>
+          <div>
+            <p>
+              Pages used while developing the library: every option of every part with all its switches, and the targets
+              of the Playwright tests. Not a place to start.
+            </p>
+            <ul>
+              <li>
+                <a href="composition/options-section/_list.html">composition/options-section/_list.html</a>
+              </li>
+              <li>
+                <a href="composition/selected-section/_list.html">composition/selected-section/_list.html</a>
+              </li>
+              <li>
+                <a href="composition/composite-select/_list.html">composition/composite-select/_list.html</a>
+              </li>
+              <li>
+                <a href="vite-project/dist/">React wrappers demos</a>
+              </li>
+              <li>
+                <a href="https://stopsopa.github.io/select-component-sandbox/list.html" target="_blank"
+                  >Sandbox repository</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <p class="links">
+        <a href="https://github.com/stopsopa/select-component" target="_blank">Repository</a> |
+        <a href="https://www.npmjs.com/package/composite-select" target="_blank">npm</a> |
+        <a href="docs/api.html">API reference</a> |
+        <a href="https://github.com/stopsopa/select-component/blob/main/composition/Architecture.md" target="_blank"
+          >Architecture</a
+        >
+      </p>
+    </div>
+    <script type="module" src="./demo/home.js"></script>
   </body>
 </html>

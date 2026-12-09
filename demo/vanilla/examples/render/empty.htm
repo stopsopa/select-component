@@ -1,0 +1,53 @@
+<link rel="stylesheet" href="../../floating-label-pattern.css" />
+<link rel="stylesheet" href="../../popover.css" />
+<link rel="stylesheet" href="../../composition/selected-section/SelectedSectionManager.css" />
+<link rel="stylesheet" href="../../composition/options-section/OptionsSectionManager.css" />
+
+<composite-select
+  id="empty"
+  style="display: block; max-width: 420px"
+  selected-label="Fruit"
+  options-label="Try: xyz"
+  options-show-footer="false"
+></composite-select>
+
+<script type="module">
+  import "../../composition/composite-select/composite-select.js";
+
+  const fruits = [
+    { id: 1, label: "Apple" },
+    { id: 2, label: "Banana" },
+    { id: 3, label: "Cherry" },
+    { id: 4, label: "Grape" },
+    { id: 5, label: "Mango" },
+  ];
+
+  const mgr = document.getElementById("empty").getManager();
+
+  // shown instead of the list when there are no options. An element (or a string of html)
+  mgr.options.setRenderEmpty(() => {
+    const element = document.createElement("div");
+    element.style.cssText = "padding: 24px; text-align: center; color: #5f6368";
+    const search = document.createElement("strong");
+    search.textContent = mgr.options.getValue(); // textContent: typed text is never html
+    element.append("No fruit matches ", search, " 🍂");
+    return element;
+  });
+
+  function show() {
+    const search = mgr.options.getValue().trim().toLowerCase();
+    mgr.options.setOptions(fruits.filter((fruit) => fruit.label.toLowerCase().includes(search)));
+  }
+
+  show();
+
+  mgr.options.getSubscriber().bind("onInputChange", show);
+
+  mgr.options.getSubscriber().bind("onItemPick", (item) => {
+    mgr.selected.setSelected([{ ...item }]);
+    mgr.container.hide();
+  });
+
+  mgr.selected.getSubscriber().bind("onDelete", () => mgr.selected.setSelected([]));
+  mgr.selected.getSubscriber().bind("onClear", () => mgr.selected.setSelected([]));
+</script>

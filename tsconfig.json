@@ -19,5 +19,5 @@
 
   // to typecheck everything when xx typecheck and in the IDE
   "include": ["."],
-  "exclude": ["node_modules", "vite-project", "__alert"]
+  "exclude": ["node_modules", "vite-project", "__alert", "__linked"]
 }

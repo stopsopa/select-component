@@ -87,3 +87,10 @@ commitlint.config.js
 
 
 
+
+# demo pages (index.html, demo/, vite-project/demo/): not part of the package
+/demo/
+/__linked*
+/REORGANISE.md
+/skills/
+/skills.sh.json

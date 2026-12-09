@@ -1,0 +1,49 @@
+<link rel="stylesheet" href="../../floating-label-pattern.css" />
+<link rel="stylesheet" href="../../popover.css" />
+<link rel="stylesheet" href="../../composition/selected-section/SelectedSectionManager.css" />
+<link rel="stylesheet" href="../../composition/options-section/OptionsSectionManager.css" />
+
+<composite-select
+  id="multi"
+  style="display: block; max-width: 420px"
+  selected-label="Fruits"
+  options-show-filter="false"
+  options-show-footer="false"
+  container-position="bottom"
+></composite-select>
+
+<script type="module">
+  import "../../composition/composite-select/composite-select.js";
+  import { togglePresenceOnTheList } from "../../composition/composite-select/helpers.js";
+
+  const fruits = [
+    { id: 1, label: "Apple" },
+    { id: 2, label: "Banana" },
+    { id: 3, label: "Cherry" },
+    { id: 4, label: "Grape" },
+    { id: 5, label: "Mango" },
+  ];
+
+  const mgr = document.getElementById("multi").getManager();
+
+  // the one place which changes the selection: the field, and the marks in the list
+  function select(list) {
+    mgr.selected.setSelected(list);
+    const ids = list.map((item) => item.id);
+    mgr.options.setOptions(fruits.map((fruit) => ({ ...fruit, selected: ids.includes(fruit.id) })));
+  }
+
+  select([]);
+
+  // adds the item when it is not selected, removes it when it is. The dropdown stays open
+  mgr.options.getSubscriber().bind("onItemPick", (item) => {
+    select(togglePresenceOnTheList(mgr.selected.getSelected(), item));
+  });
+
+  // the × of one item. The id comes from the html: always a string
+  mgr.selected.getSubscriber().bind("onDelete", (id) => {
+    select(mgr.selected.getSelected().filter((item) => String(item.id) !== id));
+  });
+
+  mgr.selected.getSubscriber().bind("onClear", () => select([]));
+</script>

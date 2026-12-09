@@ -4,7 +4,7 @@
 ## Links
 
 - [npm](https://www.npmjs.com/package/composite-select)
-- [demo](https://stopsopa.github.io/select-component/)
+- [demos](https://stopsopa.github.io/select-component/): every use case step by step, in native JS and in React, with the code to copy
 - [DEV.md](./DEV.md)
 - [Architecture](./composition/Architecture.md)
 

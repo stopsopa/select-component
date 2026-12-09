@@ -35,6 +35,10 @@ EEE
 
 echo "=== Linking ==="
 npx tsc -p tsconfig.watch.json
+
+# glue of the native JS demo pages (index.html, demo/): demo/*.ts -> demo/*.js, see demo/transpile.ts
+node demo/transpile.ts
+
 /bin/bash links.sh
 
 if [[ -z "${ARG}" ]]; then

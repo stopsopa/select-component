@@ -1,0 +1,98 @@
+<link rel="stylesheet" href="../../floating-label-pattern.css" />
+<link rel="stylesheet" href="../../popover.css" />
+<link rel="stylesheet" href="../../composition/selected-section/SelectedSectionManager.css" />
+<link rel="stylesheet" href="../../composition/options-section/OptionsSectionManager.css" />
+
+<composite-select
+  id="create"
+  style="display: block; max-width: 420px"
+  selected-label="Tags"
+  options-max-height="220px"
+  options-show-filter="false"
+  options-show-footer="false"
+  container-position="bottom"
+></composite-select>
+
+<pre class="out" id="create-out"></pre>
+
+<script type="module">
+  import "../../composition/composite-select/composite-select.js";
+  import { togglePresenceOnTheList } from "../../composition/composite-select/helpers.js";
+
+  // the tags known so far: created ones are added here
+  const known = ["angular", "preact", "react", "solid", "svelte", "vue"].map((label, i) => ({ id: i + 1, label }));
+  let nextId = known.length + 1;
+
+  // the id of the extra option "Create ..."
+  const CREATE = -1;
+
+  const mgr = document.getElementById("create").getManager();
+  const out = document.getElementById("create-out");
+
+  // labels are shown as html by the default renderers: keep what the user types plain
+  const typed = () => mgr.selected.getValue().trim().replace(/[<>&"]/g, "");
+
+  // matching tags, plus "Create ..." when the typed text is not one of them
+  function show() {
+    const text = typed();
+    const ids = mgr.selected.getSelected().map((item) => item.id);
+    const found = known
+      .filter((tag) => tag.label.includes(text.toLowerCase()))
+      .map((tag) => ({ ...tag, selected: ids.includes(tag.id) }));
+    if (text && !known.some((tag) => tag.label === text.toLowerCase())) {
+      found.push({ id: CREATE, label: text.toLowerCase() });
+    }
+    mgr.options.setOptions(found);
+    // while typing the first option is highlighted: Enter picks it
+    mgr.options.highlightAndScrollToElementOnTheList(text ? found[0]?.id : null);
+  }
+
+  // "Create ..." looks different, the other options stay default
+  mgr.options.setRenderItem((item, defaultRender, search) => {
+    const element = defaultRender(item, search);
+    if (item.id === CREATE) {
+      element.querySelector("label").innerHTML = `+ create <strong>${item.label}</strong>`;
+      element.style.borderTop = "1px solid #dadce0";
+    }
+    return element;
+  });
+
+  mgr.selected.getSubscriber().bind("onChange", (selected) => {
+    out.textContent = JSON.stringify(selected.map(({ id, label }) => ({ id, label })));
+  });
+
+  show();
+
+  mgr.options.getSubscriber().bind("onItemPick", (item) => {
+    if (item.id === CREATE) {
+      // a new tag: an ordinary item from now on
+      item = { id: nextId++, label: item.label };
+      known.push(item);
+    }
+    mgr.selected.setSelected(togglePresenceOnTheList(mgr.selected.getSelected(), item));
+    mgr.selected.setValue("", false); // the typed text is used up
+    show();
+  });
+
+  // the input of the field: typing, Enter, and Backspace when it is empty
+  mgr.selected.getSubscriber().bind("onInputChange", (e) => {
+    if (e.type === "keydown" && e.key === "Enter") {
+      mgr.options.pickHighlighted(); // fires onItemPick
+      return;
+    }
+    if (e.type === "keydown" && e.key === "Backspace") {
+      mgr.selected.setSelected(mgr.selected.getSelected().slice(0, -1));
+    }
+    show();
+  });
+
+  mgr.selected.getSubscriber().bind("onDelete", (id) => {
+    mgr.selected.setSelected(mgr.selected.getSelected().filter((item) => String(item.id) !== id));
+    show();
+  });
+
+  mgr.selected.getSubscriber().bind("onClear", () => {
+    mgr.selected.setSelected([]);
+    show();
+  });
+</script>

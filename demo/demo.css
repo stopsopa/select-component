@@ -1,0 +1,399 @@
+/*
+  Layout of the demo pages and of the homepage only. Nothing here is needed to use composite-select.
+
+  Loaded in:
+    - index.html (homepage)                    <link rel="stylesheet" href="./demo/demo.css" />
+    - demo/vanilla/*.html                      <link rel="stylesheet" href="../demo.css" />
+    - vite-project/demo/react/Page.tsx         import "../../../demo/demo.css"
+
+  Form controls of the frame (radios of the knobs) are styled by ../floating-label-pattern.css (class gcp-css),
+  which the component itself needs anyway. The examples (.live) get no styles from here.
+*/
+body {
+  font-family: "Google Sans", Roboto, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0;
+  padding: 20px;
+  color: #3c4043;
+}
+code,
+kbd {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: #f1f3f4;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+kbd {
+  border: 1px solid #dadce0;
+}
+.nav a,
+.intro a,
+.text a,
+.home a,
+.cue a {
+  color: #1a73e8;
+  text-decoration: none;
+}
+.nav a:hover,
+.intro a:hover,
+.text a:hover,
+.home a:hover,
+.cue a:hover {
+  text-decoration: underline;
+}
+/*
+  current url of the page, at the very top (demo/vanilla/urlBar.ts, vite-project/demo/react/UrlBar.tsx):
+  glued to the top, left and right edge of the window (body has padding: 20px), small font,
+  long url wraps, the copy button stays on the right
+*/
+.url-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: -20px -20px 12px;
+  padding: 4px 4px 4px 8px;
+  background: #f5f5f5;
+  border-bottom: 1px solid #dadce0;
+}
+.url-bar pre {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  /* long url wraps (anywhere, it has no spaces) instead of introducing a scrollbar */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+  line-height: 15px;
+}
+.url-bar button {
+  flex: none;
+  font-size: 11px;
+  line-height: 15px;
+  padding: 2px 8px;
+  height: auto;
+  min-height: 0;
+  border: 1px solid #dadce0;
+  border-radius: 4px;
+  background: #fff;
+  color: #1a73e8;
+  cursor: pointer;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #dadce0;
+}
+.nav h1 {
+  font-size: 18px;
+  margin: 0;
+}
+/* icon of the flavour of the demo page (native JS / React), left of the title */
+.nav .tech-icon {
+  display: inline-flex;
+  margin-right: -6px;
+}
+.nav .tech-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.nav .spacer {
+  flex: 1;
+}
+/* the link to the same demo in the other flavour: the one which matters most in the row */
+.nav #other-flavour {
+  padding: 2px 10px;
+  border: 1px solid #1a73e8;
+  border-radius: 4px;
+  font-weight: 500;
+}
+.flavour {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #e8f0fe;
+  color: #1a73e8;
+}
+.intro,
+.text {
+  max-width: 900px;
+  margin-bottom: 12px;
+}
+[data-vanilla-tabs] > [data-tabs] > div {
+  padding: 14px;
+}
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+/* where the example is rendered. Tall enough for an open dropdown not to cover the code below on a narrow screen */
+.live {
+  position: relative;
+  min-width: 0;
+  min-height: 330px;
+  padding: 24px 14px 14px;
+  border: 1px dashed #c4c7c5;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+.compare {
+  border-collapse: collapse;
+  font-size: 14px;
+  margin: 12px 0;
+}
+.compare th,
+.compare td,
+.home th,
+.home td {
+  border: 1px solid #dadce0;
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* ── homepage ── */
+.home {
+  max-width: 900px;
+}
+.home td:not(:first-child) {
+  white-space: nowrap;
+}
+.home table {
+  border-collapse: collapse;
+  margin: 8px 0;
+  width: 100%;
+}
+.home h2 {
+  font-size: 17px;
+  margin-top: 28px;
+}
+.home .th,
+.home td a.flavour-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.home .th svg {
+  width: 22px;
+  height: 22px;
+}
+.home .snippet {
+  margin: 8px 0 20px;
+  border-left: 4px solid #9aa0a6;
+}
+.home .links {
+  margin-top: 24px;
+}
+
+/* ── pieces used by the examples (the frame around the component, never the component) ── */
+
+/* what an example prints: the value, a log of events */
+.out {
+  background: #f1f3f4;
+  padding: 8px;
+  border-radius: 4px;
+  font:
+    12px/1.5 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  min-height: 1.5em;
+  max-height: 180px;
+  overflow: auto;
+  margin: 14px 0 0;
+  white-space: pre-wrap;
+}
+/* a row of buttons next to the component */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+
+/* ── editor of an example: is it "live" (edits update the example) or not ── */
+.code {
+  min-width: 0;
+  /* long code scrolls inside of the tab, the page stays short */
+  max-height: calc(100vh - 230px);
+  overflow: auto;
+  border-left: 4px solid #9aa0a6;
+}
+.cue {
+  font-size: 12px;
+  padding: 3px 8px;
+  background: #f1f3f4;
+  color: #5f6368;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.cue button {
+  font: inherit;
+  cursor: pointer;
+}
+.cue > span::before {
+  content: "○ ";
+}
+.code-live {
+  border-left-color: #34a853;
+}
+.code-live .cue {
+  background: #e6f4ea;
+  color: #137333;
+  font-weight: 600;
+}
+.code-live .cue > span::before {
+  content: "● ";
+}
+
+/* explanation above an example (<alert-box>) */
+.text alert-box {
+  margin: 0 0 10px;
+}
+.text alert-box p,
+.text alert-box ul {
+  margin: 0 0 6px;
+}
+.text alert-box ul {
+  padding-left: 20px;
+}
+
+/* sub-tabs of the code of an example: "Code of this demo" | "Use it in your project" (?c=1) */
+.code-tabs {
+  min-width: 0;
+}
+.code-tabs > [data-tabs] > div {
+  padding: 0;
+}
+
+/* knobs: radios above an example which change values in its code (knobs.ts) */
+.knobs {
+  --gcp-css-font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 12px;
+}
+.knob {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 14px;
+}
+.knob-label {
+  min-width: 100px;
+  font-weight: 500;
+  color: #3c4043;
+}
+.knob .radio-wrapper {
+  margin: 0;
+}
+.knob .radio-row {
+  align-items: center;
+  gap: 6px;
+  padding: 3px 0;
+}
+
+/* ── homepage, tab "Skill": install commands to copy + link to the skill directory on GitHub ── */
+.skill-global {
+  --gcp-css-font-size: 15px;
+}
+.skill-list {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.skill-list .skill-label {
+  margin: 12px 0 4px;
+  color: #5f6368;
+  font-size: 14px;
+}
+.skill-list .skill-label:first-child {
+  margin-top: 0;
+}
+.skill-list .skill {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+}
+.skill-list input {
+  box-sizing: content-box;
+  min-width: 0;
+  max-width: calc(100% - 40px);
+  padding: 4px 8px;
+  border: 1px solid #dadce0;
+  border-radius: 4px;
+  background: #f8f9fa;
+  color: #3c4043;
+  font:
+    13px/20px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  cursor: text;
+}
+.skill-list input:focus {
+  outline: 2px solid #1a73e8;
+  outline-offset: 0;
+  background: #fff;
+}
+.skill-list button.copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: none;
+  color: #5f6368;
+  cursor: pointer;
+}
+.skill-list button.copy:hover,
+.skill-list button.copy:focus-visible {
+  border-color: #dadce0;
+  background: #f1f3f4;
+  color: #1a73e8;
+}
+.skill-list .github {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: #5f6368;
+  font-size: 14px;
+}
+.skill-list .github a {
+  font:
+    13px/20px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+/* "copied" tooltip, above the pressed copy button (anchor positioning, the button is the source of showPopover) */
+.skill-copied[popover] {
+  position-anchor: auto; /* the element which opened it. Has to be explicit since Chrome 151 */
+  inset: auto;
+  margin: 0;
+  bottom: calc(anchor(top) + 6px);
+  justify-self: anchor-center;
+  position-try-fallbacks: flip-block;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: #3c4043;
+  color: #fff;
+  font-size: 12px;
+  line-height: 16px;
+}

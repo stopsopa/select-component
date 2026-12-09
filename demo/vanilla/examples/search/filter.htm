@@ -1,0 +1,79 @@
+<link rel="stylesheet" href="../../floating-label-pattern.css" />
+<link rel="stylesheet" href="../../popover.css" />
+<link rel="stylesheet" href="../../composition/selected-section/SelectedSectionManager.css" />
+<link rel="stylesheet" href="../../composition/options-section/OptionsSectionManager.css" />
+
+<composite-select
+  id="filter"
+  style="display: block; max-width: 420px"
+  selected-label="Countries"
+  options-label="Type to filter..."
+  options-max-height="260px"
+  options-show-footer="false"
+></composite-select>
+
+<script type="module">
+  import "../../composition/composite-select/composite-select.js";
+  import { togglePresenceOnTheList } from "../../composition/composite-select/helpers.js";
+
+  const countries = [
+    { id: 1, label: "Argentina" },
+    { id: 2, label: "Australia" },
+    { id: 3, label: "Austria" },
+    { id: 4, label: "Belgium" },
+    { id: 5, label: "Brazil" },
+    { id: 6, label: "Canada" },
+    { id: 7, label: "Denmark" },
+    { id: 8, label: "Finland" },
+    { id: 9, label: "France" },
+    { id: 10, label: "Germany" },
+    { id: 11, label: "Iceland" },
+    { id: 12, label: "Ireland" },
+    { id: 13, label: "Italy" },
+    { id: 14, label: "Japan" },
+    { id: 15, label: "Netherlands" },
+    { id: 16, label: "Norway" },
+    { id: 17, label: "Poland" },
+    { id: 18, label: "Portugal" },
+    { id: 19, label: "Spain" },
+    { id: 20, label: "Sweden" },
+  ];
+
+  const mgr = document.getElementById("filter").getManager();
+
+  // the options which match the text of the filter, marked when selected
+  function show() {
+    const search = mgr.options.getValue().trim().toLowerCase();
+    const ids = mgr.selected.getSelected().map((item) => item.id);
+    const found = countries
+      .filter((country) => country.label.toLowerCase().includes(search))
+      .map((country) => ({ ...country, selected: ids.includes(country.id) }));
+    mgr.options.setOptions(found);
+    return search ? found[0] : undefined;
+  }
+
+  show();
+
+  // typing in the filter of the dropdown
+  mgr.options.getSubscriber().bind("onInputChange", () => {
+    const first = show();
+    // the first match is highlighted while searching: Enter picks it straight away
+    mgr.options.highlightAndScrollToElementOnTheList(first?.id);
+  });
+
+  function select(list) {
+    mgr.selected.setSelected(list);
+    show();
+  }
+
+  // a click on an option, or Enter on the highlighted one
+  mgr.options.getSubscriber().bind("onItemPick", (item) => {
+    select(togglePresenceOnTheList(mgr.selected.getSelected(), item));
+  });
+
+  mgr.selected.getSubscriber().bind("onDelete", (id) => {
+    select(mgr.selected.getSelected().filter((item) => String(item.id) !== id));
+  });
+
+  mgr.selected.getSubscriber().bind("onClear", () => select([]));
+</script>

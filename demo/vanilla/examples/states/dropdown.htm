@@ -1,0 +1,52 @@
+<link rel="stylesheet" href="../../floating-label-pattern.css" />
+<link rel="stylesheet" href="../../popover.css" />
+<link rel="stylesheet" href="../../composition/selected-section/SelectedSectionManager.css" />
+<link rel="stylesheet" href="../../composition/options-section/OptionsSectionManager.css" />
+
+<composite-select
+  id="dropdown"
+  style="display: block; max-width: 300px; margin-top: 110px"
+  selected-label="Fruits"
+  options-label="Filter (not wired in this example)"
+  options-max-height="{{height}}"
+  options-show-filter="{{filter}}"
+  options-show-footer="{{footer}}"
+  container-position="{{position}}"
+  container-offset="{{offset}}"
+  options-options='[
+    { "id": 1, "label": "Apple" },
+    { "id": 2, "label": "Banana" },
+    { "id": 3, "label": "Cherry" },
+    { "id": 4, "label": "Grape" },
+    { "id": 5, "label": "Mango" },
+    { "id": 6, "label": "Orange" },
+    { "id": 7, "label": "Peach" },
+    { "id": 8, "label": "Plum" }
+  ]'
+></composite-select>
+
+<script type="module">
+  import "../../composition/composite-select/composite-select.js";
+  import { togglePresenceOnTheList } from "../../composition/composite-select/helpers.js";
+
+  const element = document.getElementById("dropdown");
+  const mgr = element.getManager();
+
+  // the same can be changed later, both ways do the same:
+  //   element.setAttribute("container-position", "top");
+  //   mgr.container.setPosition("top");
+
+  mgr.options.getSubscriber().bind("onItemPick", (item) => {
+    mgr.selected.setSelected(togglePresenceOnTheList(mgr.selected.getSelected(), { ...item }));
+  });
+
+  // the buttons of the footer
+  mgr.options.getSubscriber().bind("onOk", () => mgr.container.hide());
+  mgr.options.getSubscriber().bind("onCancel", () => mgr.container.hide());
+
+  mgr.selected.getSubscriber().bind("onDelete", (id) => {
+    mgr.selected.setSelected(mgr.selected.getSelected().filter((item) => String(item.id) !== id));
+  });
+
+  mgr.selected.getSubscriber().bind("onClear", () => mgr.selected.setSelected([]));
+</script>

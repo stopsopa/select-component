@@ -1,0 +1,72 @@
+<link rel="stylesheet" href="../../floating-label-pattern.css" />
+<link rel="stylesheet" href="../../popover.css" />
+<link rel="stylesheet" href="../../composition/selected-section/SelectedSectionManager.css" />
+<link rel="stylesheet" href="../../composition/options-section/OptionsSectionManager.css" />
+
+<composite-select
+  id="control"
+  style="display: block; max-width: 420px"
+  selected-label="Fruits"
+  options-show-filter="false"
+  options-show-footer="false"
+  container-position="bottom"
+></composite-select>
+
+<div class="row gcp-css" id="control-buttons" style="margin-top: 230px">
+  <button type="button" class="white" data-do="open">open</button>
+  <button type="button" class="white" data-do="close">close</button>
+  <button type="button" class="white" data-do="all">select all</button>
+  <button type="button" class="white" data-do="none">select none</button>
+  <button type="button" class="white" data-do="focus">focus</button>
+  <button type="button" class="white" data-do="disable">disable / enable</button>
+  <button type="button" class="white" data-do="error">error on / off</button>
+</div>
+
+<script type="module">
+  import "../../composition/composite-select/composite-select.js";
+  import { togglePresenceOnTheList } from "../../composition/composite-select/helpers.js";
+
+  const fruits = [
+    { id: 1, label: "Apple" },
+    { id: 2, label: "Banana" },
+    { id: 3, label: "Cherry" },
+    { id: 4, label: "Grape" },
+    { id: 5, label: "Mango" },
+  ];
+
+  // three managers in one: mgr.selected (the field), mgr.options (the dropdown), mgr.container (the popover)
+  const mgr = document.getElementById("control").getManager();
+
+  function select(list) {
+    mgr.selected.setSelected(list);
+    const ids = list.map((item) => item.id);
+    mgr.options.setOptions(fruits.map((fruit) => ({ ...fruit, selected: ids.includes(fruit.id) })));
+  }
+
+  select([]);
+
+  const actions = {
+    open: () => mgr.container.show(),
+    close: () => mgr.container.hide(),
+    all: () => select(fruits.map((fruit) => ({ ...fruit }))),
+    none: () => select([]),
+    // focus in the field: the same as a click on it, so the dropdown opens too
+    focus: () => mgr.selected.setFocus(),
+    disable: () => mgr.selected.setDisabled(!mgr.selected.getDisabled()),
+    error: () => mgr.selected.setError(!mgr.selected.getError()),
+  };
+
+  document.getElementById("control-buttons").addEventListener("click", (e) => {
+    actions[e.target.dataset.do]?.();
+  });
+
+  mgr.options.getSubscriber().bind("onItemPick", (item) => {
+    select(togglePresenceOnTheList(mgr.selected.getSelected(), item));
+  });
+
+  mgr.selected.getSubscriber().bind("onDelete", (id) => {
+    select(mgr.selected.getSelected().filter((item) => String(item.id) !== id));
+  });
+
+  mgr.selected.getSubscriber().bind("onClear", () => select([]));
+</script>
