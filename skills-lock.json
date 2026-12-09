@@ -1,11 +1,4 @@
 {
-  "version": 2,
-  "skills": {
-    "popover-vanilla-toggletip": {
-      "source": "stopsopa/popover",
-      "sourceType": "github",
-      "skillPath": "skills/vanilla/popover-vanilla-toggletip/SKILL.md",
-      "computedHash": "7f5390fe910ae4182df86ab3b271af721e580f0c7a22115b41b16b856f0aaa7b"
-    }
-  }
+  "skills": {},
+  "version": 2
 }
