@@ -38,10 +38,10 @@ Three parts, each with its prefix (attributes / props) and its manager:
 
 Nothing is copied from this skill: the library is the npm package `composite-select`.
 Three stylesheets are always needed: two from the package, and `popover.css`, which is NOT in the package. It is
-reused from the popover project (https://github.com/stopsopa/popover, demo:
-https://stopsopa.github.io/popover/demo/vanilla/positions.html?t=2). Get it from there
-(`npx skills add stopsopa/popover --skill popover-vanilla-toggletip` puts it next to that skill) and copy it into
-the project, below as `./popover/popover.css`.
+reused from the popover project, its home: https://github.com/stopsopa/popover (demo:
+https://stopsopa.github.io/popover/demo/vanilla/positions.html?t=2). Always get the file from that repository and
+copy it into the project, below as `./popover/popover.css`. Do not write your own and do not look for it in
+`node_modules/composite-select`.
 
 Browser: Popover API + CSS anchor positioning (Chrome / Edge 125+, Safari 26+,
 Firefox 147+).

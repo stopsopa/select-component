@@ -5,7 +5,7 @@ import debounce from "composite-select/composite-select/debounce";
 import type { Item } from "composite-select";
 import { useUrlSelection } from "../../urlSelection.ts";
 
-import "../../../../../.agents/skills/popover-vanilla-toggletip/popover.css";
+// popover.css is loaded by the html of the page: https://stopsopa.github.io/popover/skills/popover/popover.css
 import "composite-select/composition/selected-section/SelectedSectionManager.css";
 import "composite-select/composition/options-section/OptionsSectionManager.css";
 

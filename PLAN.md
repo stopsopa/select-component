@@ -281,16 +281,12 @@ to keep it consistent to multiple mode
 `popover.css` places the dropdown next to the field and flips it when there is no room. It is **not a part of
 this library**: it is reused from the popover project, which is its home.
 
-- repository: https://github.com/stopsopa/popover
+- repository, the place to get the file from: https://github.com/stopsopa/popover
 - demo of what it does: https://stopsopa.github.io/popover/demo/vanilla/positions.html?t=2
+- the current file, as the demos of that project load it: https://stopsopa.github.io/popover/skills/popover/popover.css
 
-Always take it from there, never from a copy found somewhere else:
-
-```sh
-npx skills add stopsopa/popover --skill popover-vanilla-toggletip -a claude-code universal -y
-# -> .agents/skills/popover-vanilla-toggletip/popover.css
-```
+Always take it from that repository, never from a copy found somewhere else.
 
 This repository has no `popover.css` of its own (the old copy in the root was outdated and is removed). The demos
-load the installed one: `.agents/skills/popover-vanilla-toggletip/popover.css`, `xx build` installs it fresh.
-It is not published with the npm package: who uses the library gets the file from the popover project too.
+load it straight from the url above. It is not published with the npm package: who uses the library is always
+sent to the popover repository for the file.

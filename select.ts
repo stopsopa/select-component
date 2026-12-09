@@ -31,7 +31,7 @@ export class SelectComponent extends HTMLElement {
 
     const template = document.createElement("template");
     template.innerHTML = `
-      <link rel="stylesheet"   href="https://stopsopa.github.io/pages/js/popper/html-vanilla/popover.css" />
+      <link rel="stylesheet"   href="https://stopsopa.github.io/popover/skills/popover/popover.css" />
       <style>
         .web-select-component {
           position: relative;

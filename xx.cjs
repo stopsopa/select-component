@@ -51,16 +51,9 @@ set -e
     [`build`]: {
       command: `
 set -e
-
-# popover.css is not ours: it is reused from the popover project (https://github.com/stopsopa/popover).
-# Installed fresh before every build to .agents/skills/popover-vanilla-toggletip/popover.css,
-# where the demo pages load it from. Not published to npm (.npmignore)
-rm -rf .agents/skills/popover-vanilla-toggletip .claude/skills/popover-vanilla-toggletip
-npx skills add stopsopa/popover --skill popover-vanilla-toggletip -a claude-code universal -y
-
 /bin/bash build.sh
       `,
-      description: "Install the popover skill fresh (popover.css) and build the library",
+      description: "Build the library",
       source: false,
       confirm: false,
     },

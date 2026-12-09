@@ -98,7 +98,7 @@ at once (one per tab):
 click listener on `document` per edit. Harmless on a demo page.)
 
 A React example imports the package by its name and its own three css files (two of the package, and
-`popover.css` of the popover skill installed in this repository), so the file is complete on its own.
+`popover.css` is loaded by the html of the page, see below), so the file is complete on its own.
 
 ### "Use it in your project"
 
@@ -110,10 +110,10 @@ Not a second file: `demo/use.ts` makes it from the code of the example.
 - `useReact(tsx)`: the same code with a header saying how to install.
 
 `popover.css` is not a part of the package: it is reused from https://github.com/stopsopa/popover (`popover` in
-`demo/use.ts`). The examples load the copy installed in this repository
-(`.agents/skills/popover-vanilla-toggletip/popover.css`, `xx build` installs it fresh). In "Use it in your project"
-that line becomes the file on the homepage of the popover project (native JS) or `./popover/popover.css` (React),
-with a comment saying where to get it.
+`demo/use.ts`) and this repository has no copy of it. A native JS example has a `<link>` to the file on the
+homepage of that project, the React pages have the same `<link>` in their html (an url can not be imported), the
+example has a comment in that place. In "Use it in your project" a comment says where to get the file; the React
+snippet imports it as `./popover/popover.css`.
 
 The "Install" tab of the homepage uses the same two functions on the first example (`basic/single`).
 
