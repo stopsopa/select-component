@@ -343,11 +343,29 @@ for (const flavour of Object.keys(flavours) as Flavour[]) {
 
     await options(live).nth(1).click();
     await expect(out).toContainText("options.onItemPick(Banana)");
-    await expect(out).toContainText("selected.onChange([Banana])");
+    // a pick only marks the option: the field changes on OK
+    await expect(pills(live)).toHaveCount(0);
 
     await live.locator('[popover] [data-role="ok"]').click();
     await expect(out).toContainText("options.onOk()");
+    await expect(out).toContainText("selected.onChange([Banana])");
     await expect(out).toContainText("container.onClose()");
+    await expect(pills(live)).toHaveText(["Banana"]);
+
+    // Cancel keeps the previous selection. The focus is still in the field: leave it and come back
+    await page.locator("h1").click();
+    await field(live).click();
+    await options(live).nth(0).click();
+    await options(live).nth(1).click();
+    await live.locator('[popover] [data-role="cancel"]').click();
+    await expect(out).toContainText("options.onCancel()");
+    expect(await isOpen(live)).toBe(false);
+    await expect(pills(live)).toHaveText(["Banana"]);
+
+    // the cancelled draft is gone
+    await page.locator("h1").click();
+    await field(live).click();
+    await expect(live.locator("[popover] .options .element.selected")).toHaveText(["Banana"]);
   });
 
   test(`${flavour}: manager / the class without the web component`, async ({ page }) => {
@@ -382,6 +400,14 @@ for (const flavour of Object.keys(flavours) as Flavour[]) {
     // it is a known tag from now on
     await field(live).pressSequentially("ht");
     await expect(options(live)).toHaveText(["htmx", "+ create ht"]);
+
+    // arrows in the field reach "+ create ...", Enter creates it
+    const highlighted = live.locator("[popover] .options .element.highlighted");
+    await expect(highlighted).toHaveText("htmx");
+    await page.keyboard.press("ArrowDown");
+    await expect(highlighted).toHaveText("+ create ht");
+    await page.keyboard.press("Enter");
+    await expect(pills(live)).toHaveText(["react", "htmx", "ht"]);
   });
 
   test(`${flavour}: the link to the other flavour carries the state`, async ({ page }) => {

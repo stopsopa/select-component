@@ -362,8 +362,9 @@ export const demos: Demo[] = [
         title: "Every event",
         text: `
 <p>
-  A working multi-select with a listener on every event: use the component and read the log. Note the order
-  when an option is picked (<code>onItemPick</code>, then <code>onChange</code> caused by the handler), and that
+  A working multi-select with a listener on every event: use the component and read the log. Picks only mark
+  the options (<code>onItemPick</code>): the field changes on <b>OK</b> (<code>onOk</code>, then
+  <code>onChange</code> caused by the handler), <b>Cancel</b> keeps the previous selection. Note also that
   <code>onComponentChange</code> fires for every setter, with its name as the reason.
 </p>`,
       },

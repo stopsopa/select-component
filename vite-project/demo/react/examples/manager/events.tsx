@@ -1,7 +1,6 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import { CompositeSelect } from "composite-select/composite-select/react";
 import type { CompositeSelect as CompositeSelectElement } from "composite-select/composite-select/composite-select";
-import { togglePresenceOnTheList } from "composite-select";
 import type { Item } from "composite-select";
 import { useUrlSelection } from "../../urlSelection.ts";
 
@@ -29,13 +28,23 @@ export default function Events() {
   const [lines, setLines] = useState<string[]>([]);
   const log = useCallback((line: string) => setLines((lines) => [line, ...lines].slice(0, 60)), []);
 
-  // the component itself: a multi-select with a filter, closed with OK / Cancel
-  const options = useMemo(() => {
-    const ids = selected.map((item) => item.id);
-    return fruits
-      .filter((fruit) => fruit.label.toLowerCase().includes(search.trim().toLowerCase()))
-      .map((fruit) => ({ ...fruit, selected: ids.includes(fruit.id) }));
-  }, [search, selected]);
+  // the component itself: a multi-select with a filter, closed with OK / Cancel.
+  // The draft: ids marked in the open dropdown. The field changes only on OK, so Cancel keeps what it was
+  const [draft, setDraft] = useState<(string | number)[]>([]);
+
+  const options = useMemo(
+    () =>
+      fruits
+        .filter((fruit) => fruit.label.toLowerCase().includes(search.trim().toLowerCase()))
+        .map((fruit) => ({ ...fruit, selected: draft.includes(fruit.id) })),
+    [search, draft],
+  );
+
+  // changes made in the field are immediate: the selection and the draft together
+  const select = (list: Item[]) => {
+    setSelected(list);
+    setDraft(list.map((item) => item.id));
+  };
 
   const hide = () => element.current?.getManager()?.container.hide();
 
@@ -43,7 +52,7 @@ export default function Events() {
   //   const unbind = element.current.getManager().options.getSubscriber().bind("onItemPick", handler);
 
   // only for the demo page: the selection is kept in the url (?s2=2,4) and restored after a reload
-  useUrlSelection(2, selected, setSelected, fruits);
+  useUrlSelection(2, selected, select, fruits);
 
   return (
     <>
@@ -52,15 +61,19 @@ export default function Events() {
         style={{ display: "block", maxWidth: 420 }}
         selected-label="Fruits"
         selected-selected={selected}
-        selected-onFocus={({ originalEvent }) => log(`selected.onFocus(${originalEvent.type})`)}
+        // the field got focus (the component opens the dropdown itself): start from what is selected
+        selected-onFocus={({ originalEvent }) => {
+          log(`selected.onFocus(${originalEvent.type})`);
+          setDraft(selected.map((item) => item.id));
+        }}
         selected-onInputChange={({ originalEvent, value }) => log(`selected.onInputChange(${originalEvent.type}, "${value}")`)}
         selected-onDelete={(id) => {
           log(`selected.onDelete("${id}")`);
-          setSelected(selected.filter((item) => String(item.id) !== id));
+          select(selected.filter((item) => String(item.id) !== id));
         }}
         selected-onClear={() => {
           log("selected.onClear()");
-          setSelected([]);
+          select([]);
         }}
         selected-onChange={(list) => log(`selected.onChange(${labels(list)})`)}
         selected-onComponentChange={(_, reason) => log(`selected.onComponentChange({...}, "${reason}")`)}
@@ -71,12 +84,16 @@ export default function Events() {
         }}
         options-onItemPick={(item) => {
           log(`options.onItemPick(${item.label})`);
-          setSelected(togglePresenceOnTheList(selected, item));
+          // a pick changes only the mark of that option
+          setDraft(draft.includes(item.id) ? draft.filter((id) => id !== item.id) : [...draft, item.id]);
         }}
+        // OK: the marked options become the selection
         options-onOk={() => {
           log("options.onOk()");
+          setSelected(fruits.filter((fruit) => draft.includes(fruit.id)).map((fruit) => ({ ...fruit })));
           hide();
         }}
+        // Cancel: just close, the selection stays as it was. The draft is rebuilt on the next focus
         options-onCancel={() => {
           log("options.onCancel()");
           hide();

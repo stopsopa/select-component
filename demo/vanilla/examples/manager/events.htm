@@ -12,7 +12,6 @@
 
 <script type="module">
   import "../../composition/composite-select/composite-select.js";
-  import { togglePresenceOnTheList } from "../../composition/composite-select/helpers.js";
   import urlSelection from "./urlSelection.js";
 
   const fruits = [
@@ -49,29 +48,47 @@
     }
   }
 
-  // the component itself: a multi-select with a filter, closed with OK / Cancel
+  // the component itself: a multi-select with a filter, closed with OK / Cancel.
+  // The draft: ids marked in the open dropdown. The field changes only on OK, so Cancel keeps what it was
+  let draft = [];
+
   function show() {
     const search = mgr.options.getValue().trim().toLowerCase();
-    const ids = mgr.selected.getSelected().map((item) => item.id);
     mgr.options.setOptions(
       fruits
         .filter((fruit) => fruit.label.toLowerCase().includes(search))
-        .map((fruit) => ({ ...fruit, selected: ids.includes(fruit.id) })),
+        .map((fruit) => ({ ...fruit, selected: draft.includes(fruit.id) })),
     );
   }
 
-  show();
-
-  function select(list) {
-    mgr.selected.setSelected(list);
+  // the draft marked exactly as the field is
+  function resetDraft() {
+    draft = mgr.selected.getSelected().map((item) => item.id);
     show();
   }
 
+  resetDraft();
+
+  // changes made in the field are immediate
+  function select(list) {
+    mgr.selected.setSelected(list);
+    resetDraft();
+  }
+
+  // the field got focus (the component opens the dropdown itself): start from what is selected
+  mgr.selected.getSubscriber().bind("onFocus", resetDraft);
   mgr.options.getSubscriber().bind("onInputChange", show);
+  // a pick changes only the mark of that option
   mgr.options.getSubscriber().bind("onItemPick", (item) => {
-    select(togglePresenceOnTheList(mgr.selected.getSelected(), item));
+    draft = draft.includes(item.id) ? draft.filter((id) => id !== item.id) : [...draft, item.id];
+    show();
   });
-  mgr.options.getSubscriber().bind("onOk", () => mgr.container.hide());
+  // OK: the marked options become the selection
+  mgr.options.getSubscriber().bind("onOk", () => {
+    mgr.selected.setSelected(fruits.filter((fruit) => draft.includes(fruit.id)));
+    mgr.container.hide();
+  });
+  // Cancel: just close, the selection stays as it was. The draft is rebuilt on the next focus
   mgr.options.getSubscriber().bind("onCancel", () => mgr.container.hide());
   mgr.selected.getSubscriber().bind("onDelete", (id) => {
     select(mgr.selected.getSelected().filter((item) => String(item.id) !== id));
