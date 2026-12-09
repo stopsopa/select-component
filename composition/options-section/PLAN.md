@@ -40,8 +40,6 @@ in that input we will have to have similar spinner for indicating loading state 
 
 But that's all. Beyond that similarity it will be just input[type=text].
 
-We wll style it like inputs in choice.js/floating-label-pattern.css
-
 Especially pay attention to focus state, I don't think I will need error state for now.
 
 Pay attention to floating label pattern implementation.

@@ -6,7 +6,6 @@ import { getSafeFreeOffset } from "../composite-select/namesSource.js";
 const imgData = await fetch("../img/img.json").then((r) => r.json());
 // 1. If using a bundler like Vite/Webpack:
 // OptionsSection.cssText = (await import("./OptionsSectionManager.css?raw")).default;
-// const css1 = await fetch("../../floating-label-pattern.css").then((r) => r.text());
 const css2 = await fetch("./SelectedSectionManager.css").then((r) => r.text());
 // OptionsSection.cssText = css1 + "\n" + css2;
 SelectedSection.cssText = css2;
