@@ -79,6 +79,10 @@ project and is only reused here.
   **Always download it fresh from there** into the project (below: `./popover/popover.css`). Do not write your own, do not
   take a copy found elsewhere, do not look for it in `node_modules/composite-select`.
 
+  `popover.css` is a universal file, downloaded from https://github.com/stopsopa/popover repository.
+  Skills outside of this family carry it too: it is the same file there, one copy in the project is enough.
+  So if it will be mentioned in other skills then strongly reuse it. First download wins all.
+
 Browser: Popover API + CSS anchor positioning (Chrome / Edge 125+, Safari 26+, Firefox 147+).
 
 ### No build step: native ES modules of the browser
