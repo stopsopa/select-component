@@ -165,7 +165,7 @@ export const demos: Demo[] = [
   Type in the dropdown: the list narrows and the match is highlighted. <kbd>&darr;</kbd> <kbd>&uarr;</kbd>
   move the highlight (<kbd>PageDown</kbd> <kbd>PageUp</kbd> by a screen of the list, <kbd>Home</kbd>
   <kbd>End</kbd> to its ends while the input is empty), <kbd>Enter</kbd> picks the highlighted option (it fires the same <code>onItemPick</code>
-  as a click), <kbd>Esc</kbd> removes the highlight.
+  as a click), <kbd>Esc</kbd> closes the dropdown.
 </p>`,
       },
       {

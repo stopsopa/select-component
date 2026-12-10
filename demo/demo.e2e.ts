@@ -128,6 +128,14 @@ for (const flavour of Object.keys(flavours) as Flavour[]) {
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("Enter");
     await expect(pills(live)).toHaveText(["Iceland"]);
+
+    // Escape closes the dropdown, the focus goes back to the field: an arrow opens it again
+    expect(await isOpen(live)).toBe(true);
+    await page.keyboard.press("Escape");
+    expect(await isOpen(live)).toBe(false);
+    await expect(field(live)).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    expect(await isOpen(live)).toBe(true);
   });
 
   test(`${flavour}: search / typing in the field`, async ({ page }) => {
@@ -169,6 +177,14 @@ for (const flavour of Object.keys(flavours) as Flavour[]) {
     await page.keyboard.press("PageDown");
     expect(["Argentina", "Australia"]).not.toContain(await highlighted.textContent());
     for (let i = 0; i < 6; i += 1) await page.keyboard.press("PageDown");
+    await expect(highlighted).toHaveText("Sweden");
+
+    // Escape closes the dropdown, the focus stays in the field: an arrow opens it again
+    await page.keyboard.press("Escape");
+    expect(await isOpen(live)).toBe(false);
+    await expect(field(live)).toBeFocused();
+    await page.keyboard.press("ArrowUp");
+    expect(await isOpen(live)).toBe(true);
     await expect(highlighted).toHaveText("Sweden");
 
     // with a text in the input Home / End belong to the caret

@@ -42,9 +42,29 @@ export class CompositeManager {
         this._unbindClickOutside = clickOutside([this.container.getParent()], () => {
             this.container.hide();
         });
+        // Capturing phase: the filter of the dropdown handles Escape itself (removes the highlight) and stops it
+        this._parent.addEventListener("keydown", this._onEscape, true);
     }
+    /** Escape pressed anywhere in the component closes the open dropdown. The focus goes (stays) in the field */
+    _onEscape = (e) => {
+        if (e.key !== "Escape")
+            return;
+        if (!this.container.getPopover().matches(":popover-open"))
+            return;
+        // handled: an Escape which closed the dropdown should not close also e.g. a dialog the component is in
+        e.preventDefault();
+        e.stopPropagation();
+        this.options.highlightAndScrollToElementOnTheList(null);
+        const input = this.selected.propInputElement;
+        if (input && document.activeElement !== input && this.container.getPopover().contains(document.activeElement)) {
+            // false: without onFocus, which would open the dropdown again
+            this.selected.setFocus(false);
+        }
+        this.container.hide();
+    };
     destroy() {
         this._unbindClickOutside();
+        this._parent.removeEventListener("keydown", this._onEscape, true);
         this.options.destroy();
         if (typeof this.selected.destroy === "function") {
             this.selected.destroy();
