@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { copyText } from "../../../demo/copy.ts";
 
 import { useLocationSearch } from "../queryparams/react/useQueryParams.ts";
 
@@ -21,7 +22,7 @@ export default function UrlBar() {
         className="secondary"
         data-testid="copy"
         onClick={async () => {
-          await navigator.clipboard.writeText(url);
+          await copyText(url);
           setCopied(true);
           setTimeout(() => setCopied(false), 1000);
         }}

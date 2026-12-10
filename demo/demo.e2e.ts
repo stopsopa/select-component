@@ -482,28 +482,55 @@ test("homepage: the skill tab, install globally adds -g to every command", async
   await page.getByTestId("tab-skill").click();
   await expect(page).toHaveURL(/\?t=2$/);
 
+  // one block per skill: the icon of its flavour, its name, its own install command
+  const vanilla = page.getByTestId("skill-composite-select-vanilla");
+  const react = page.getByTestId("skill-composite-select-react");
+  await expect(vanilla.locator(".skill-name input")).toHaveValue("composite-select-vanilla");
+  await expect(react.locator(".skill-name input")).toHaveValue("composite-select-react");
+  await expect(vanilla.locator(".tech-icon svg")).toBeVisible();
+  await expect(react.locator(".tech-icon svg")).toBeVisible();
+
   const commands = page.locator(".skill-list input[data-skill-cmd]");
-  await expect(page.locator(".skill-list input").nth(0)).toHaveValue("composite-select-vanilla");
-  await expect(page.locator(".skill-list input").nth(1)).toHaveValue("composite-select-react");
-  await expect(commands.nth(0)).toHaveValue("npx skills add stopsopa/select-component");
+  const install = (name: string) =>
+    `npx skills add stopsopa/select-component --skill ${name} -a claude-code universal -y`;
+  await expect(commands.nth(0)).toHaveValue(install("composite-select-vanilla"));
+  await expect(commands.nth(1)).toHaveValue(install("composite-select-react"));
 
   await page.getByTestId("skill-global").check();
   await expect(page).toHaveURL(/t=2&g=1/);
-  await expect(commands.nth(0)).toHaveValue("npx skills add stopsopa/select-component -g");
-  await expect(commands.nth(1)).toHaveValue("npx skills add stopsopa/select-component -a claude-code universal -y -g");
+  await expect(commands.nth(0)).toHaveValue(`${install("composite-select-vanilla")} -g`);
+  await expect(commands.nth(1)).toHaveValue(`${install("composite-select-react")} -g`);
   await expect(commands.nth(1).locator("+ button")).toHaveAttribute(
     "data-copy",
-    "npx skills add stopsopa/select-component -a claude-code universal -y -g",
+    `${install("composite-select-react")} -g`,
   );
   const editor = page.locator("#skill-install");
   await expect
     .poll(() => editor.evaluate((el: HTMLElement & { value: string }) => el.value))
     .toContain("npx skills add stopsopa/select-component -g\n");
 
+  // a copy button copies its command and shows "copied" above itself. The page is opened on a plain http
+  // address, where navigator.clipboard may not exist (demo/copy.ts has the old way for that)
+  await page.evaluate(() => {
+    document.addEventListener("copy", () => {
+      (window as unknown as { copied: string }).copied = (document.activeElement as HTMLTextAreaElement).value;
+    });
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText = async (text: string) => {
+        (window as unknown as { copied: string }).copied = text;
+      };
+    }
+  });
+  await commands.nth(0).locator("+ button").click();
+  await expect(page.locator("#skill-copied")).toBeVisible();
+  expect(await page.evaluate(() => (window as unknown as { copied: string }).copied)).toBe(
+    `${install("composite-select-vanilla")} -g`,
+  );
+
   // restored from the url, and removed again
   await page.reload();
   await expect(page.getByTestId("skill-global")).toBeChecked();
-  await expect(commands.nth(0)).toHaveValue("npx skills add stopsopa/select-component -g");
+  await expect(commands.nth(0)).toHaveValue(`${install("composite-select-vanilla")} -g`);
   await page.getByTestId("skill-global").uncheck();
-  await expect(commands.nth(0)).toHaveValue("npx skills add stopsopa/select-component");
+  await expect(commands.nth(0)).toHaveValue(install("composite-select-vanilla"));
 });

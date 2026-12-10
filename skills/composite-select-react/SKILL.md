@@ -1,6 +1,6 @@
 ---
 name: composite-select-react
-description: composite-select in React - a headless replacement of <select> (single select, multi-select, OK / Cancel, search, remote data, tag input). The <CompositeSelect> component from the npm package composite-select, with state as props, events as props, the managers through a ref. Use when the user needs a custom select / multi-select / autocomplete / tags field in a React application, or mentions composite-select.
+description: composite-select (headless <select> replacement) in React.
 license: MIT
 metadata:
   author: stopsopa

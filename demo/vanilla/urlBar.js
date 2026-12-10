@@ -1,5 +1,6 @@
 // GENERATED from urlBar.ts by demo/transpile.ts - do not edit, edit the .ts file
 import { onLocationChange } from "../queryparams/core/locationStore.js";
+import { copyText } from "../copy.js";
 /**
  * Current url of the page (what the library wrote to the address bar) at the very top of a demo,
  * in one line, with a button to copy it. Renders itself into the given element.
@@ -16,7 +17,7 @@ export default function urlBar(parent) {
     onLocationChange(render);
     render();
     button.addEventListener("click", async () => {
-        await navigator.clipboard.writeText(window.location.href);
+        await copyText(window.location.href);
         button.textContent = "copied";
         setTimeout(() => (button.textContent = "copy"), 1000);
     });

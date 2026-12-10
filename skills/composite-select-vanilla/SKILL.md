@@ -1,6 +1,6 @@
 ---
 name: composite-select-vanilla
-description: composite-select in plain HTML / JavaScript / TypeScript, no framework - a headless replacement of <select> (single select, multi-select, OK / Cancel, search, remote data, tag input). The <composite-select> web component or the CompositeManager class, loaded as native ES modules from a cdn or bundled from npm. Use when the user needs a custom select / multi-select / autocomplete / tags field without React, or mentions composite-select.
+description: composite-select (headless <select> replacement) in plain HTML / JS / TS.
 license: MIT
 metadata:
   author: stopsopa

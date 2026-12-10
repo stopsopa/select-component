@@ -297,13 +297,25 @@ kbd {
   padding: 0;
   list-style: none;
 }
-.skill-list .skill-label {
-  margin: 12px 0 4px;
-  color: #5f6368;
-  font-size: 14px;
+/* one block per skill: icon of the flavour + name to copy, what it is, install command to copy, GitHub links */
+.skill-block {
+  padding: 16px 0;
+  border-top: 1px solid #dadce0;
 }
-.skill-list .skill-label:first-child {
-  margin-top: 0;
+.skill-block p {
+  margin: 8px 0;
+}
+.skill-block .tech-icon {
+  display: inline-flex;
+  margin-right: 4px;
+}
+.skill-block .tech-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.skill-list .skill-name input {
+  font-size: 14px;
+  font-weight: 600;
 }
 .skill-list .skill {
   display: flex;
@@ -353,18 +365,11 @@ kbd {
 }
 .skill-list .github {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin-top: 16px;
+  gap: 4px 12px;
+  font-size: 13px;
   color: #5f6368;
-  font-size: 14px;
-}
-.skill-list .github a {
-  font:
-    13px/20px ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    monospace;
 }
 /* "copied" tooltip, above the pressed copy button (anchor positioning, the button is the source of showPopover) */
 .skill-copied[popover] {

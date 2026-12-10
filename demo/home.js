@@ -2,13 +2,15 @@
 import { createQueryParams } from "./queryparams/core/queryParams.js";
 import { createLocationStore } from "./queryparams/core/locationStore.js";
 import vanillaTabs from "./tabs/vanilla-tabs.esm.js";
-import { demos, reactPage, vanillaPage } from "./demos.js";
+import { demos, github, reactPage, vanillaPage } from "./demos.js";
 import { pageConfig } from "./urlState.js";
-import { techIcons } from "./techIcons.js";
+import { techIcons, techNames } from "./techIcons.js";
 import { useReact, useVanilla } from "./use.js";
+import { copyText } from "./copy.js";
 /**
  * Homepage (../index.html): the table of the demos from the registry, the snippets of the "Install" tab,
- * its tabs kept in the url (?t=1), and the "Skill" tab: copy buttons and "Install globally (-g)" (?g=1).
+ * its tabs kept in the url (?t=1), and the "Skill" tab: one block per skill (name, install command, copy
+ * buttons) and "Install globally (-g)" (?g=1).
  */
 document.getElementById("th-react").innerHTML = `${techIcons.react} React`;
 document.getElementById("th-vanilla").innerHTML = `${techIcons.vanilla} Native JS`;
@@ -52,6 +54,39 @@ const editor = (id) => document.getElementById(id);
 editor("install-vanilla").value = useVanilla(await text("./demo/vanilla/examples/basic/single.htm"));
 editor("install-react").value = useReact(await text("./vite-project/demo/react/examples/basic/single.tsx"));
 // ── "Skill" ──
+/** what every install command of the tab starts with */
+const SKILL_CMD = "npx skills add stopsopa/select-component";
+const skills = [
+    {
+        name: "composite-select-vanilla",
+        tech: "vanilla",
+        description: "Plain HTML / JavaScript / TypeScript, no framework: the <code>&lt;composite-select&gt;</code> web component or the <code>CompositeManager</code> class, loaded as native ES modules from a cdn or with a bundler.",
+    },
+    {
+        name: "composite-select-react",
+        tech: "react",
+        description: "React: the <code>&lt;CompositeSelect&gt;</code> component from the npm package, state and events as props, the managers through a ref.",
+    },
+];
+const copyIcon = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+/** read-only input with a text to copy (selected on focus) + a button copying it. command: follows "Install globally" */
+const copyField = (value, label, { command = false, before = "", className = "" } = {}) => `<div class="skill ${className}">${before}<input type="text" readonly value="${value}" size="${value.length + 2}" aria-label="${label}"${command ? " data-skill-cmd" : ""} /><button type="button" class="copy" data-copy="${value}" title="copy" aria-label="copy ${label}">${copyIcon}</button></div>`;
+const skillsDirectory = `${github}/tree/main/skills`;
+document.getElementById("skills").innerHTML = skills
+    .map(({ name, tech, description }) => `
+<section class="skill-block" data-testid="skill-${name}">
+  ${copyField(name, `name of the skill ${name}`, {
+    className: "skill-name",
+    before: `<span class="tech-icon" role="img" title="${techNames[tech]}" aria-label="${techNames[tech]}">${techIcons[tech]}</span>`,
+})}
+  <p>${description}</p>
+  ${copyField(`${SKILL_CMD} --skill ${name} -a claude-code universal -y`, `command installing ${name}`, { command: true })}
+  <p class="github gcp-css">GitHub:
+    <a href="${skillsDirectory}/${name}" target="_blank">skills/${name}/</a>
+    <a href="${github}/blob/main/skills/${name}/SKILL.md" target="_blank">SKILL.md</a>
+  </p>
+</section>`)
+    .join("");
 // a command in a read-only input: the whole text selected on focus / click
 document.addEventListener("focusin", (e) => {
     const input = e.target;
@@ -66,7 +101,7 @@ document.addEventListener("click", async (e) => {
     const button = e.target.closest?.(".skill-list button.copy");
     if (!(button instanceof HTMLButtonElement))
         return;
-    await navigator.clipboard.writeText(button.dataset.copy || "");
+    await copyText(button.dataset.copy || "");
     clearTimeout(hideCopied);
     copied.hidePopover(); // shown at another button: show again, anchored to this one
     copied.showPopover({ source: button });
@@ -74,7 +109,6 @@ document.addEventListener("click", async (e) => {
 });
 // "Install globally (-g)": adds / removes -g at the end of every "npx skills add ..." of the tab
 // (the editor, the inputs and what their copy buttons copy). Kept in the url (?g=1)
-const SKILL_CMD = "npx skills add stopsopa/select-component";
 const withGlobal = (text, global) => text
     .split("\n")
     .map((line) => {
@@ -87,10 +121,10 @@ const withGlobal = (text, global) => text
 const globalCheckbox = document.getElementById("skill-global");
 const skillEditor = editor("skill-install");
 // the same text as in the html of the editor (index.html)
-const skillCommands = `# in your project (asks for which agents)
+const skillCommands = `# both skills, in your project (asks which skills and for which agents)
 ${SKILL_CMD}
 
-# globally (all your projects), for Claude Code, no questions
+# both skills, for Claude Code, no questions
 ${SKILL_CMD} -a claude-code universal -y`;
 function showGlobal() {
     const { global } = store.getParams();
