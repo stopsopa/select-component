@@ -495,6 +495,9 @@ test("homepage: the skill tab, install globally adds -g to every command", async
     `npx skills add stopsopa/select-component --skill ${name} -a claude-code universal -y`;
   await expect(commands.nth(0)).toHaveValue(install("composite-select-vanilla"));
   await expect(commands.nth(1)).toHaveValue(install("composite-select-react"));
+  // and a last row: both skills in one go
+  const all = "npx skills add stopsopa/select-component -a claude-code universal --all -y";
+  await expect(page.getByTestId("skill-all").locator("input[data-skill-cmd]")).toHaveValue(all);
 
   await page.getByTestId("skill-global").check();
   await expect(page).toHaveURL(/t=2&g=1/);
@@ -504,6 +507,7 @@ test("homepage: the skill tab, install globally adds -g to every command", async
     "data-copy",
     `${install("composite-select-react")} -g`,
   );
+  await expect(page.getByTestId("skill-all").locator("input[data-skill-cmd]")).toHaveValue(`${all} -g`);
   const editor = page.locator("#skill-install");
   await expect
     .poll(() => editor.evaluate((el: HTMLElement & { value: string }) => el.value))

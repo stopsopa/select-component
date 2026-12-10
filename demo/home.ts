@@ -127,6 +127,13 @@ document.getElementById("skills")!.innerHTML = skills
   </p>
 </section>`,
   )
+  .concat(
+    `
+<section class="skill-block" data-testid="skill-all">
+  <p>Both skills in one go, no questions:</p>
+  ${copyField(`${SKILL_CMD} -a claude-code universal --all -y`, "command installing both skills", { command: true })}
+</section>`,
+  )
   .join("");
 
 // a command in a read-only input: the whole text selected on focus / click
