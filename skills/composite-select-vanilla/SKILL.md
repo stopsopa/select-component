@@ -79,17 +79,6 @@ project and is only reused here.
   **Always download it fresh from there** into the project (below: `./popover/popover.css`). Do not write your own, do not
   take a copy found elsewhere, do not look for it in `node_modules/composite-select`.
 
-Optional, for the rest of the form around the component:
-
-- `gcp-css.css`: home https://github.com/stopsopa/gcp-css, the current file:
-  https://stopsopa.github.io/gcp-css/gcp-css/gcp-css.css
-  The component looks like a field of gcp-css (the same floating label, borders, colours) and reads the same css
-  variables (`--gcp-css-primary`, `--gcp-css-border`, `--gcp-css-error`, `--gcp-css-gray-text` ...), so inputs,
-  checkboxes, radios and buttons styled by gcp-css match it. The component does not need the file. When the
-  project wants the other controls to match, **download it fresh from its project**, do not write a look-alike.
-  **Never put the class `gcp-css` on an element which contains the component**: put it on the other controls or
-  on their own wrapper.
-
 Browser: Popover API + CSS anchor positioning (Chrome / Edge 125+, Safari 26+, Firefox 147+).
 
 ### No build step: native ES modules of the browser
