@@ -29,6 +29,15 @@
       src="https://cdn.jsdelivr.net/gh/MarketingPipeline/GitHub-Ribbon-Web-Component/dist/github-ribbon-wc.min.js"
       defer
     ></script>
+    <!--
+      <link-popup>: Copy / Open link popup for urls in plain text (also in the editors), https://github.com/stopsopa/link-popup
+      Popup on hover for every url, also real <a>. Click: popup for plain text urls, real <a> navigate
+    -->
+    <script type="module">
+      import linkPopup from "https://stopsopa.github.io/link-popup/skills/link-popup/link-popup.js";
+
+      linkPopup().filter = ({ eventType, anchor }) => eventType === "hover" || anchor === null;
+    </script>
   </head>
   <body>
     <github-ribbon link="https://github.com/stopsopa/select-component" type="right" color="#679d2c"

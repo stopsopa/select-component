@@ -23,6 +23,15 @@
     <link rel="stylesheet" href="https://stopsopa.github.io/gcp-css/gcp-css/gcp-css.css" />
     <!-- <alert-box> web component -->
     <script vite-ignore src="https://stopsopa.github.io/alert-webcomponent/alert-box.js"></script>
+    <!--
+      <link-popup>: Copy / Open link popup for urls in plain text (also in the editors), https://github.com/stopsopa/link-popup
+      Popup on hover for every url, also real <a>. Click: popup for plain text urls, real <a> navigate
+    -->
+    <script type="module">
+      import linkPopup from "https://stopsopa.github.io/link-popup/skills/link-popup/link-popup.js";
+
+      linkPopup().filter = ({ eventType, anchor }) => eventType === "hover" || anchor === null;
+    </script>
   </head>
   <body>
     <!-- examples of this page: React components from ./examples/render/*.tsx, see main.tsx -->
