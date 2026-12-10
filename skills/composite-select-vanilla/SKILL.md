@@ -94,27 +94,27 @@ This is how the demo pages load it (open the "Use it in your project" tab of any
 <link rel="stylesheet" href="./popover/popover.css" />
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/composite-select@1/composition/selected-section/SelectedSectionManager.css"
+  href="https://cdn.jsdelivr.net/npm/composite-select@latest/composition/selected-section/SelectedSectionManager.css"
 />
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/composite-select@1/composition/options-section/OptionsSectionManager.css"
+  href="https://cdn.jsdelivr.net/npm/composite-select@latest/composition/options-section/OptionsSectionManager.css"
 />
 
 <composite-select id="fruits" selected-label="Fruits"></composite-select>
 
 <script type="module">
   // registers <composite-select>
-  import "https://cdn.jsdelivr.net/npm/composite-select@1/dist/esm/composite-select/composite-select.js";
+  import "https://cdn.jsdelivr.net/npm/composite-select@latest/dist/esm/composite-select/composite-select.js";
   // helpers, each file on its own
-  import { togglePresenceOnTheList } from "https://cdn.jsdelivr.net/npm/composite-select@1/dist/esm/composite-select/helpers.js";
-  import debounce from "https://cdn.jsdelivr.net/npm/composite-select@1/dist/esm/composite-select/debounce.js";
+  import { togglePresenceOnTheList } from "https://cdn.jsdelivr.net/npm/composite-select@latest/dist/esm/composite-select/helpers.js";
+  import debounce from "https://cdn.jsdelivr.net/npm/composite-select@latest/dist/esm/composite-select/debounce.js";
   // the class, without the custom element
-  import { CompositeManager } from "https://cdn.jsdelivr.net/npm/composite-select@1/dist/esm/composite-select/CompositeManager.js";
+  import { CompositeManager } from "https://cdn.jsdelivr.net/npm/composite-select@latest/dist/esm/composite-select/CompositeManager.js";
 </script>
 ```
 
-`@1` pins the major version. The modules import each other with relative paths, so nothing else is needed: no
+`@latest` always loads the newest release, across major versions too. The modules import each other with relative paths, so nothing else is needed: no
 import map, no bundler. To have no cdn at runtime, `npm install composite-select` and serve
 `node_modules/composite-select/dist/esm/` and `node_modules/composite-select/composition/**/*.css` as static files,
 with the same paths after the package name.

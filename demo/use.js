@@ -9,8 +9,8 @@
  *   React       the demo already imports the package by its name: the code is the same, with how to install.
  */
 import { withoutUrlSelection } from "./selection.js";
-/** the published package (https://www.npmjs.com/package/composite-select), major version pinned */
-export const cdn = "https://cdn.jsdelivr.net/npm/composite-select@1";
+/** the published package (https://www.npmjs.com/package/composite-select), always the newest release */
+export const cdn = "https://cdn.jsdelivr.net/npm/composite-select@latest";
 /**
  * popover.css (placement of the dropdown next to the field, flipping at the edges) is NOT a part of
  * composite-select: it is reused from the popover project, which is its home. This repository has no copy

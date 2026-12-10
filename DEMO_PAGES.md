@@ -105,7 +105,7 @@ A React example imports the package by its name and its own three css files (two
 Not a second file: `demo/use.ts` makes it from the code of the example.
 
 - `useVanilla(html)`: rewrites the paths of the repository to the cdn
-  (`../../composition/x/y.js` -> `https://cdn.jsdelivr.net/npm/composite-select@1/dist/esm/x/y.js`, css
+  (`../../composition/x/y.js` -> `https://cdn.jsdelivr.net/npm/composite-select@latest/dist/esm/x/y.js`, css
   likewise) and wraps the fragment into a whole html document, `<link>` tags in `<head>`.
 - `useReact(tsx)`: the same code with a header saying how to install.
 
