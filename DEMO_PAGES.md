@@ -162,7 +162,7 @@ radios. Edited code has separate keys per flavour, because the two show differen
 | file | what |
 | --- | --- |
 | `index.html` | Homepage. Four tabs: the table of the demos (filled by `demo/home.ts`), "Install" (complete snippets in `<ace-editor>`), "Skill" (how to install the agent skill: name, commands with copy buttons, link to GitHub, "Install globally (-g)" adds `-g` to every command), "Development pages" (links to the pages used while developing the library). |
-| `skills/composite-select/SKILL.md` | The agent skill presented on the "Skill" tab: how to use the library, for a coding agent. One file, the library comes from npm. Installed with `npx skills add stopsopa/select-component`. |
+| `skills/composite-select-vanilla/SKILL.md`, `skills/composite-select-react/SKILL.md` | The agent skills presented on the "Skill" tab, one per flavour: how the managers are composed, how to load the library, the scenarios (single, multi, OK / Cancel, remote data, creating options), for a coding agent. One file each, the library comes from npm, `popover.css` from the popover project. Installed with `npx skills add stopsopa/select-component`. |
 | `skills.sh.json` | Tells `npx skills` where the skills of the repository are (`./skills`). |
 | `DEMO_PAGES.md` | This file. |
 | `DEV.md` | Development notes; its "demo pages" section is the short version of this file. |

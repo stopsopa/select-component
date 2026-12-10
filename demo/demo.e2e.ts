@@ -483,7 +483,8 @@ test("homepage: the skill tab, install globally adds -g to every command", async
   await expect(page).toHaveURL(/\?t=2$/);
 
   const commands = page.locator(".skill-list input[data-skill-cmd]");
-  await expect(page.locator(".skill-list input").first()).toHaveValue("composite-select");
+  await expect(page.locator(".skill-list input").nth(0)).toHaveValue("composite-select-vanilla");
+  await expect(page.locator(".skill-list input").nth(1)).toHaveValue("composite-select-react");
   await expect(commands.nth(0)).toHaveValue("npx skills add stopsopa/select-component");
 
   await page.getByTestId("skill-global").check();
