@@ -1,7 +1,7 @@
 ---
 name: composite-select-react
 description: composite-select (headless <select> replacement) in React.
-license: MIT
+license: GPL-2.0-only
 metadata:
   author: stopsopa
   version: "1.0.0"

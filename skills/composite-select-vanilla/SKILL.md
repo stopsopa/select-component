@@ -1,7 +1,7 @@
 ---
 name: composite-select-vanilla
 description: composite-select (headless <select> replacement) in plain HTML / JS / TS.
-license: MIT
+license: GPL-2.0-only
 metadata:
   author: stopsopa
   version: "1.0.0"
