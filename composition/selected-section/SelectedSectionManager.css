@@ -66,8 +66,13 @@
     box-shadow: 0 0 0 2px var(--gcp-css-primary, #1a73e8);
   }
 
+  /* same as gcp-css: 1px red ring at rest, 2px only when focused */
   &.error {
-    box-shadow: 0 0 0 2px var(--gcp-css-error, #d93025);
+    box-shadow: 0 0 0 1px var(--gcp-css-error, #d93025);
+
+    &:focus-within {
+      box-shadow: 0 0 0 2px var(--gcp-css-error, #d93025);
+    }
   }
 
   &.disabled {
