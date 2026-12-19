@@ -28,6 +28,10 @@ export default defineConfig({
     dedupe: ['react', 'react-dom']
   },
   server: {
+    watch: {
+     // __linked/ holds symlinks to other repositories (ai linkrepo): the watcher follows symlinks, without this it crawls all of them. build/ and cdn/ are products of the build
+     ignored: ['**/__linked/**', '**/build/**', '**/cdn/**'],
+    },
     fs: {
       allow: ['..'],
     },
